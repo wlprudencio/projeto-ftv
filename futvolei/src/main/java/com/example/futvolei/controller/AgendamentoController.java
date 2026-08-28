@@ -57,7 +57,7 @@ public class AgendamentoController {
     @PostMapping
     public ResponseEntity<Agendamento> criar(@Valid @RequestBody Agendamento agendamento) {  // ✅ @Valid
         try {
-            // ✅ Validação de negócio (ex: data não pode ser no passado)
+            //  Validação de negócio (ex: data não pode ser no passado)
             if (agendamento.getData() != null && agendamento.getData().isBefore(java.time.LocalDate.now())) {
                 Map<String, String> erro = new HashMap<>();
                 erro.put("erro", "Data não pode ser no passado");
@@ -79,11 +79,11 @@ public class AgendamentoController {
     /**
      * Atualiza agendamento existente
      */
-    @PutMapping("/{id}")  // ✅ Novo!
+    @PutMapping("/{id}")  //  Novo!
     public ResponseEntity<Agendamento> atualizar(@PathVariable Long id,
                                                  @Valid @RequestBody Agendamento agendamento) {
         try {
-            // ✅ Validação de negócio
+            // Validação de negócio
             if (agendamento.getData() != null && agendamento.getData().isBefore(java.time.LocalDate.now())) {
                 return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
             }
@@ -115,7 +115,7 @@ public class AgendamentoController {
     /**
      * Busca agendamentos por data (filtro)
      */
-    @GetMapping("/data/{data}")  // ✅ Novo!
+    @GetMapping("/data/{data}")  //  Novo!
     public ResponseEntity<List<Agendamento>> buscarPorData(@PathVariable String data) {
         try {
             // Converter string para LocalDate (formato: yyyy-MM-dd)
@@ -134,7 +134,7 @@ public class AgendamentoController {
     /**
      * Busca agendamentos por nível (iniciante, intermediário, avançado)
      */
-    @GetMapping("/nivel/{nivel}")  // ✅ Novo!
+    @GetMapping("/nivel/{nivel}")  //  Novo!
     public ResponseEntity<List<Agendamento>> buscarPorNivel(@PathVariable String nivel) {
         try {
             List<Agendamento> agendamentos = agendamentoServico.buscarPorNivel(Agendamento.Nivel.valueOf(nivel));

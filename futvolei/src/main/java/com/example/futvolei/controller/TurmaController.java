@@ -12,7 +12,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController  // ✅ Retorna JSON
+@RestController  //  Retorna JSON
 @RequestMapping("/api/turmas")
 public class TurmaController {
 
@@ -54,7 +54,7 @@ public class TurmaController {
      * Cria nova turma
      */
     @PostMapping
-    public ResponseEntity<Turma> criar(@Valid @RequestBody Turma turma) {  // ✅ @Valid
+    public ResponseEntity<Turma> criar(@Valid @RequestBody Turma turma) {  //  @Valid
         try {
             Turma novaTurma = turmaServico.salvar(turma);
             logger.info("Turma criada com sucesso: {}", novaTurma.getId());
@@ -68,7 +68,7 @@ public class TurmaController {
     /**
      * Atualiza turma existente
      */
-    @PutMapping("/{id}")  // ✅ Novo!
+    @PutMapping("/{id}")  //  Novo!
     public ResponseEntity<Turma> atualizar(@PathVariable Long id,
                                            @Valid @RequestBody Turma turma) {
         try {
@@ -115,7 +115,7 @@ public class TurmaController {
     /**
      * Remove aluno de turma
      */
-    @DeleteMapping("/{turmaId}/remover/{alunoId}")  // ✅ Novo!
+    @DeleteMapping("/{turmaId}/remover/{alunoId}")  //  Novo!
     public ResponseEntity<Void> removerAluno(@PathVariable Long turmaId,
                                              @PathVariable Long alunoId) {
         try {

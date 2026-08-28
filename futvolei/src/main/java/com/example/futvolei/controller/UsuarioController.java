@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 @Controller
-@RequestMapping("/auth")  // ✅ Namespace para auth
+@RequestMapping("/auth")  //  Namespace para auth
 public class UsuarioController {
 
 	private static final Logger logger = LoggerFactory.getLogger(UsuarioController.class);
@@ -37,7 +37,7 @@ public class UsuarioController {
 	/**
 	 * Valida login do usuário
 	 */
-	@PostMapping("/login")  // ✅ Implementado!
+	@PostMapping("/login")  //  Implementado!
 	public String validarUsuario(@Valid @ModelAttribute("usuarioDto") UsuarioDto usuarioDto,
 								 BindingResult result, Model model, HttpSession session) {
 		if (result.hasErrors()) {
@@ -46,10 +46,10 @@ public class UsuarioController {
 		}
 
 		try {
-			// ✅ Autenticar usuário
+			//  Autenticar usuário
 			Usuario usuario = servico.autenticar(usuarioDto.getEmail(), usuarioDto.getSenha());
 
-			// ✅ Guardar em sessão
+			//  Guardar em sessão
 			session.setAttribute("usuarioLogado", usuario);
 			logger.info("Usuário {} autenticado com sucesso", usuario.getEmail());
 
@@ -68,7 +68,7 @@ public class UsuarioController {
 	/**
 	 * Mostra página de registro/cadastro
 	 */
-	@GetMapping("/registro")  // ✅ Novo!
+	@GetMapping("/registro")  //  Novo!
 	public String mostraFormularioRegistro(Model model) {
 		model.addAttribute("usuarioDto", new UsuarioDto());
 		return "registrousuario";
@@ -77,7 +77,7 @@ public class UsuarioController {
 	/**
 	 * Registra novo usuário
 	 */
-	@PostMapping("/registro")  // ✅ Novo!
+	@PostMapping("/registro")  //  Novo!
 	public String registrarUsuario(@Valid @ModelAttribute("usuarioDto") UsuarioDto usuarioDto,
 								   BindingResult result, Model model) {
 		if (result.hasErrors()) {
@@ -86,7 +86,7 @@ public class UsuarioController {
 		}
 
 		try {
-			// ✅ Validar se email já existe
+			//  Validar se email já existe
 			if (servico.emailJaExiste(usuarioDto.getEmail())) {
 				model.addAttribute("erro", "Email já cadastrado");
 				return "registrousuario";
@@ -107,9 +107,9 @@ public class UsuarioController {
 	/**
 	 * Logout do usuário
 	 */
-	@GetMapping("/logout")  // ✅ Novo!
+	@GetMapping("/logout")  //  Novo!
 	public String logout(HttpSession session) {
-		session.invalidate();  // ✅ Limpa sessão
+		session.invalidate();  //  Limpa sessão
 		logger.info("Usuário desconectado");
 		return "redirect:/auth/login";
 	}
@@ -117,7 +117,7 @@ public class UsuarioController {
 	/**
 	 * Página de perfil do usuário logado
 	 */
-	@GetMapping("/perfil")  // ✅ Bônus
+	@GetMapping("/perfil")  //  Bônus
 	public String mostrarPerfil(HttpSession session, Model model) {
 		Usuario usuario = (Usuario) session.getAttribute("usuarioLogado");
 

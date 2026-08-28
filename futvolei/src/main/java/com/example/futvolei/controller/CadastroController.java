@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 public class CadastroController {
 
     @Autowired
-    private AlunoServico servico;  // ✅ Interface, não implementação
+    private AlunoServico servico;  //  Interface, não implementação
 
     /**
      * Lista todos os alunos
@@ -30,7 +30,7 @@ public class CadastroController {
      */
     @GetMapping("/cadastro")
     public String criarAluno(Model model) {
-        model.addAttribute("aluno", new Aluno());  // ✅ Objeto vazio para form
+        model.addAttribute("aluno", new Aluno());  //  Objeto vazio para form
         return "formaluno";
     }
 
@@ -38,11 +38,11 @@ public class CadastroController {
      * Salva novo aluno
      */
     @PostMapping
-    public String guardarAluno(@Valid @ModelAttribute("aluno") Aluno aluno,  // ✅ @Valid para validação
+    public String guardarAluno(@Valid @ModelAttribute("aluno") Aluno aluno,  //  @Valid para validação
                                BindingResult result, Model model) {
         if (result.hasErrors()) {
             model.addAttribute("alunos", servico.listarAluno());
-            return "formaluno";  // ✅ Volta com erros
+            return "formaluno";  // Volta com erros
         }
 
         try {
@@ -57,12 +57,12 @@ public class CadastroController {
     /**
      * Mostra formulário de edição com dados do aluno
      */
-    @GetMapping("/editar/{id}")  // ✅ {id} no path!
+    @GetMapping("/editar/{id}")  //  {id} no path!
     public String editarAluno(@PathVariable("id") Long id, Model model) {
         try {
             Aluno aluno = servico.obterAlunoPorId(id);
-            model.addAttribute("aluno", aluno);  // ✅ Passa aluno para form
-            return "formaluno";  // ✅ Form de edição
+            model.addAttribute("aluno", aluno);  //  Passa aluno para form
+            return "formaluno";  //  Form de edição
         } catch (Exception e) {
             model.addAttribute("erro", "Aluno não encontrado");
             return "redirect:/alunos";
@@ -83,7 +83,7 @@ public class CadastroController {
 
         try {
             aluno.setIdAluno(id);
-            servico.atualizarAluno(id, aluno);  // ✅ Método de atualização
+            servico.atualizarAluno(id, aluno);  // Método de atualização
             return "redirect:/alunos";
         } catch (Exception e) {
             model.addAttribute("erro", e.getMessage());
@@ -94,7 +94,7 @@ public class CadastroController {
     /**
      * Deleta aluno - agora com POST/DELETE
      */
-    @DeleteMapping("/{id}")  // ✅ DELETE, não GET!
+    @DeleteMapping("/{id}")  //  DELETE, não GET!
     public String eliminarAluno(@PathVariable("id") Long id) {
         try {
             servico.eliminarAluno(id);

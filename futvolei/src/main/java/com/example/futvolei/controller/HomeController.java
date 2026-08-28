@@ -23,7 +23,7 @@ public class HomeController {
         if (usuario != null) {
             model.addAttribute("usuario", usuario);
         }
-        return "index";  // ✅ Sem a barra inicial
+        return "index";  //  Sem a barra inicial
     }
 
     /**
@@ -36,12 +36,12 @@ public class HomeController {
 
             if (usuario == null) {
                 logger.warn("Tentativa de acesso a /home sem autenticação");
-                return "redirect:/auth/login";  // ✅ Redireciona se não autenticado
+                return "redirect:/auth/login";  //  Redireciona se não autenticado
             }
 
             model.addAttribute("usuario", usuario);
             logger.info("Usuário {} acessou home", usuario.getEmail());
-            return "home";  // ✅ Sem a barra inicial
+            return "home";  // Sem a barra inicial
         } catch (Exception e) {
             logger.error("Erro ao carregar página home", e);
             return "redirect:/auth/login";
@@ -51,7 +51,7 @@ public class HomeController {
     /**
      * Página de sobre
      */
-    @GetMapping("/sobre")  // ✅ Novo
+    @GetMapping("/sobre")  //  Novo
     public String sobre() {
         return "sobre";
     }
@@ -59,7 +59,7 @@ public class HomeController {
     /**
      * Página de contato
      */
-    @GetMapping("/contato")  // ✅ Novo
+    @GetMapping("/contato")  //  Novo
     public String contato() {
         return "contato";
     }
@@ -67,7 +67,7 @@ public class HomeController {
     /**
      * Página de erro 404
      */
-    @GetMapping("/erro")  // ✅ Novo
+    @GetMapping("/erro")  // Novo
     public String erro() {
         return "erro";
     }
