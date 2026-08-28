@@ -1,21 +1,33 @@
 package com.example.futvolei.servico;
 
 import com.example.futvolei.model.Aluno;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
 public interface AlunoServico {
 
-        public List<Aluno> listarAluno();
+        List<Aluno> listarAlunos();
 
-        void guardarAluno();
+        Aluno buscarPorId(Long id);
 
-        public  Aluno guardarAluno(Aluno aluno);
+        Aluno salvar(Aluno aluno);
+
+        Aluno atualizar(Long id, Aluno aluno);
+
+        void deletar(Long id);
+
+        boolean cpfJaExiste(String cpf);
+
+        boolean emailJaExiste(String email);
+
+        Object listarAluno();
 
         Aluno obterAlunoPorId(Long id);
 
-        void eliminarAluno();
+        void atualizarAluno(Long id, @Valid Aluno aluno);
 
-        public void eliminarAluno(Long id);
-    }
+        void eliminarAluno(Long id);
 
+        void guardarAluno(@Valid Aluno aluno);
+}

@@ -1,0 +1,27 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "front-ftv", "front-ftv.esproj", "{16BA77FC-AF95-D5BB-0423-8096269B884F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{16BA77FC-AF95-D5BB-0423-8096269B884F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{16BA77FC-AF95-D5BB-0423-8096269B884F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{16BA77FC-AF95-D5BB-0423-8096269B884F}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
+		{16BA77FC-AF95-D5BB-0423-8096269B884F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{16BA77FC-AF95-D5BB-0423-8096269B884F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{16BA77FC-AF95-D5BB-0423-8096269B884F}.Release|Any CPU.Deploy.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {7053A355-1982-49A2-81C4-D54B7D81AE5A}
+	EndGlobalSection
+EndGlobal
