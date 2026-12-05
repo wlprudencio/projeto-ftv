@@ -10,7 +10,8 @@
 
     <div th:if="${#lists.isEmpty(professores)}" class="alert alert-warning">
         <i class="bi bi-exclamation-triangle"></i>
-        Nenhum professor cadastrado. Toda turma precisa de um professor responsável.
+        Nenhum professor cadastrado. Toda turma precisa de um professor responsável:
+        <a th:href="@{/professores/novo}" class="alert-link">cadastre um professor</a> primeiro.
     </div>
 
     <form th:object="${turma}" method="post" novalidate class="bg-white p-4 rounded shadow-sm"

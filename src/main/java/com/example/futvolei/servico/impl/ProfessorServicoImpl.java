@@ -8,6 +8,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -53,6 +54,11 @@ public class ProfessorServicoImpl implements ProfessorServico {
             professor.setSenha(passwordEncoder.encode(professor.getSenha()));
         }
 
+        // Coluna obrigatória no banco: sem data informada, considera a data do cadastro
+        if (professor.getDataContratacao() == null) {
+            professor.setDataContratacao(LocalDateTime.now());
+        }
+
         return professorRepository.save(professor);
     }
 
@@ -60,6 +66,14 @@ public class ProfessorServicoImpl implements ProfessorServico {
     @Transactional
     public Professor atualizar(Long id, Professor professor) {
         Professor atual = buscarPorId(id);
+
+        // CPF e email continuam únicos: não pode trocar para um que já é de outro professor
+        if (professor.getCpf() != null && !professor.getCpf().equals(atual.getCpf()) && cpfJaExiste(professor.getCpf())) {
+            throw new IllegalArgumentException("CPF já cadastrado");
+        }
+        if (professor.getEmail() != null && !professor.getEmail().equals(atual.getEmail()) && emailJaExiste(professor.getEmail())) {
+            throw new IllegalArgumentException("Email já cadastrado");
+        }
 
         if (professor.getNomeCompleto() != null) {
             atual.setNomeCompleto(professor.getNomeCompleto());
@@ -79,6 +93,9 @@ public class ProfessorServicoImpl implements ProfessorServico {
         if (professor.getStatus() != null) {
             atual.setStatus(professor.getStatus());
         }
+        // Campos opcionais: o formulário envia todos, então vazio significa "apagar"
+        atual.setFormacao(professor.getFormacao());
+        atual.setCref(professor.getCref());
         if (professor.getSenha() != null && !professor.getSenha().isBlank()) {
             atual.setSenha(passwordEncoder.encode(professor.getSenha()));
         }
@@ -89,10 +106,13 @@ public class ProfessorServicoImpl implements ProfessorServico {
     @Override
     @Transactional
     public void deletar(Long id) {
-        if (!professorRepository.existsById(id)) {
-            throw new EntityNotFoundException("Professor não encontrado com id: " + id);
+        Professor professor = buscarPorId(id);
+        // Professor tem cascade nas turmas: excluir apagaria as turmas e os agendamentos junto
+        if (!professor.getTurmas().isEmpty()) {
+            throw new IllegalStateException("Este professor é responsável por " + professor.getTurmas().size()
+                    + " turma(s). Troque o professor dessas turmas antes de excluir.");
         }
-        professorRepository.deleteById(id);
+        professorRepository.delete(professor);
     }
 
     @Override
