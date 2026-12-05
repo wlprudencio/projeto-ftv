@@ -14,6 +14,7 @@
             <span class="badge" th:classappend="${turma.status == 'ATIVA'} ? 'text-bg-success' : 'text-bg-secondary'" th:text="${turma.status}">ATIVA</span>
         </div>
         <div class="d-flex gap-2">
+            <a th:href="@{/agendamentos/novo(turmaId=${turma.id})}" class="btn btn-ftv"><i class="bi bi-calendar-plus"></i> Agendar aula</a>
             <a th:href="@{/turmas/editar/{id}(id=${turma.id})}" class="btn btn-outline-primary"><i class="bi bi-pencil"></i> Editar</a>
             <form th:action="@{/turmas/deletar/{id}(id=${turma.id})}" method="post"
                   onsubmit="return confirm('Excluir esta turma? Os agendamentos dela também serão excluídos.');">

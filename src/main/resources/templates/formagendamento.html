@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${agendamento.id == null} ? 'Agendar aula' : 'Editar agendamento')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-5" style="max-width: 760px;">
+    <h1 class="h3 mb-4" th:text="${agendamento.id == null} ? 'Agendar aula' : 'Editar agendamento'">Agendar aula</h1>
+    <div th:replace="~{layout :: alertas}"></div>
+
+    <div th:if="${#lists.isEmpty(turmas)}" class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i>
+        Nenhuma turma ativa. Toda aula pertence a uma turma:
+        <a th:href="@{/turmas/nova}" class="alert-link">crie uma turma</a> primeiro.
+    </div>
+
+    <form th:object="${agendamento}" method="post" novalidate class="bg-white p-4 rounded shadow-sm"
+          th:action="${agendamento.id == null} ? @{/agendamentos} : @{/agendamentos/atualizar/{id}(id=${agendamento.id})}">
+
+        <div class="mb-3">
+            <label for="turma" class="form-label">Turma *</label>
+            <select name="turma" id="turma" class="form-select"
+                    th:classappend="${#fields.hasErrors('turma')} ? 'is-invalid'">
+                <option value="">Selecione...</option>
+                <option th:each="t : ${turmas}" th:value="${t.id}"
+                        th:text="${t.nome} + ' · ' + ${t.diaSemana.descricao} + ' ' + ${t.horario}"
+                        th:selected="${agendamento.turma != null and agendamento.turma.id == t.id}">Turma</option>
+            </select>
+            <div class="invalid-feedback" th:errors="*{turma}"></div>
+            <div class="form-text">Professor, nível e local em branco são preenchidos com os dados da turma.</div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label for="data" class="form-label">Data *</label>
+                <input type="date" th:field="*{data}" id="data" class="form-control"
+                       th:classappend="${#fields.hasErrors('data')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{data}"></div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="hora" class="form-label">Início *</label>
+                <input type="time" th:field="*{hora}" id="hora" class="form-control"
+                       th:classappend="${#fields.hasErrors('hora')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{hora}"></div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="horaTermino" class="form-label">Término</label>
+                <input type="time" th:field="*{horaTermino}" id="horaTermino" class="form-control"
+                       th:classappend="${#fields.hasErrors('horaTermino')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{horaTermino}"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="professor" class="form-label">Professor</label>
+                <select name="professor" id="professor" class="form-select"
+                        th:classappend="${#fields.hasErrors('professor')} ? 'is-invalid'">
+                    <option value="">O da turma</option>
+                    <option th:each="p : ${professores}" th:value="${p.id}" th:text="${p.nomeCompleto}"
+                            th:selected="${agendamento.professor != null and agendamento.professor.id == p.id}">Professor</option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{professor}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="nivel" class="form-label">Nível</label>
+                <select th:field="*{nivel}" id="nivel" class="form-select"
+                        th:classappend="${#fields.hasErrors('nivel')} ? 'is-invalid'">
+                    <option value="">O da turma</option>
+                    <option th:each="n : ${niveis}" th:value="${n}" th:text="${n.descricao}">Iniciante</option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{nivel}"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="local" class="form-label">Local / quadra</label>
+                <input type="text" th:field="*{local}" id="local" class="form-control" placeholder="Em branco: o da turma"
+                       th:classappend="${#fields.hasErrors('local')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{local}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="capacidade" class="form-label">Vagas</label>
+                <input type="number" min="1" th:field="*{capacidade}" id="capacidade" class="form-control"
+                       th:classappend="${#fields.hasErrors('capacidade')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{capacidade}"></div>
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <label for="aluno" class="form-label">Aluno <span class="text-muted small">(só para aula particular ou experimental)</span></label>
+            <select name="aluno" id="aluno" class="form-select">
+                <option value="">Aula da turma toda</option>
+                <option th:each="al : ${alunos}" th:value="${al.id}" th:text="${al.nomeCompleto}"
+                        th:selected="${agendamento.aluno != null and agendamento.aluno.id == al.id}">Aluno</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="descricao" class="form-label">Observações</label>
+            <textarea th:field="*{descricao}" id="descricao" rows="2" maxlength="500" class="form-control"
+                      placeholder="Ex.: treino de recepção e saque"></textarea>
+        </div>
+
+        <div class="mb-4" th:if="${agendamento.id != null}" style="max-width: 260px;">
+            <label for="status" class="form-label">Status</label>
+            <select th:field="*{status}" id="status" class="form-select">
+                <option th:each="s : ${statusOpcoes}" th:value="${s}" th:text="${s}">AGENDADO</option>
+            </select>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-ftv" th:text="${agendamento.id == null} ? 'Agendar' : 'Salvar alterações'">Agendar</button>
+            <a th:href="@{/agendamentos}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
+</body>
+</html>

@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white" alt="MySQL 8">
   <img src="https://img.shields.io/badge/Thymeleaf-Bootstrap%205-7952B3?logo=bootstrap&logoColor=white" alt="Thymeleaf + Bootstrap 5">
   <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
-  <img src="https://img.shields.io/badge/testes-22%20passando-brightgreen" alt="Testes">
+  <img src="https://img.shields.io/badge/testes-28%20passando-brightgreen" alt="Testes">
 </p>
 
 <p align="center">
@@ -62,7 +62,7 @@ Além de resolver um problema real, o projeto é o meu laboratório de **back-en
 - 👥 **CRUD de alunos** (cadastrar, listar, editar e excluir), com validação de CPF, email, telefone e senha.
 - 🏐 **Turmas** por nível, dia, horário e quadra: criar, editar, excluir e **matricular alunos**, com barra de vagas. O sistema não deixa matricular numa turma cheia nem reduzir as vagas para menos que o número de alunos matriculados.
 - 🧑‍🏫 **CRUD de professores** com especialidade, CREF e status. Um professor que ainda é responsável por alguma turma não pode ser excluído.
-- 📅 **Lista de agendamentos** com turma, professor, quadra e status.
+- 📅 **Agendamentos de aulas:** agendar, editar, confirmar, cancelar e excluir, com filtro de próximas aulas. Professor, nível e quadra vêm da turma se ficarem em branco. O sistema não deixa agendar no passado nem marcar duas aulas no mesmo horário na mesma quadra ou com o mesmo professor.
 - 🔌 **API REST** de turmas e agendamentos, incluindo matrícula de aluno em turma.
 - 📖 **Swagger:** documentação interativa da API.
 - 🐳 **Docker Compose:** sobe o banco e a aplicação com um comando.
@@ -87,9 +87,13 @@ Além de resolver um problema real, o projeto é o meu laboratório de **back-en
 |---|---|
 | ![Lista de professores](docs/screenshots/professores.png) | ![Formulário de cadastro de professor](docs/screenshots/cadastro-professor.png) |
 
-| Agendamentos | API (Swagger) |
+| Agendamentos | Agendar aula |
 |---|---|
-| ![Lista de agendamentos](docs/screenshots/agendamentos.png) | ![Swagger da API](docs/screenshots/swagger.png) |
+| ![Lista de agendamentos](docs/screenshots/agendamentos.png) | ![Formulário para agendar aula](docs/screenshots/cadastro-agendamento.png) |
+
+| API (Swagger) |
+|---|
+| ![Swagger da API](docs/screenshots/swagger.png) |
 
 ---
 
@@ -177,7 +181,7 @@ O sistema **não vem com usuário pronto**: o primeiro passo é criar a sua cont
 2. Clique em **Criar conta** (ou acesse http://localhost:8080/auth/registro).
 3. Informe um **email** e uma **senha de no mínimo 8 caracteres**, e confirme a senha.
 4. Você volta para a tela de **login**. Entre com o mesmo email e senha.
-5. Pronto: você cai no **Painel**, e o menu passa a mostrar **Alunos** e **Agendamentos**.
+5. Pronto: você cai no **Painel**, e o menu passa a mostrar **Alunos**, **Turmas**, **Professores** e **Agendamentos**.
 
 | Página | Endereço | Precisa de login? |
 |---|---|---|
@@ -210,7 +214,7 @@ A documentação completa e interativa fica em **http://localhost:8080/swagger-u
 | `POST` | `/api/agendamentos` | Cria um agendamento (não aceita data no passado) |
 | `GET` | `/api/agendamentos/data/{yyyy-MM-dd}` | Agendamentos de uma data |
 | `GET` | `/api/agendamentos/nivel/{nivel}` | Agendamentos por nível (`INICIANTE`, `INTERMEDIARIO`, `AVANCADO`) |
-| `DELETE` | `/api/agendamentos/{id}` | Cancela um agendamento |
+| `DELETE` | `/api/agendamentos/{id}` | Exclui um agendamento |
 
 ---
 
@@ -220,7 +224,7 @@ A documentação completa e interativa fica em **http://localhost:8080/swagger-u
 ./mvnw test
 ```
 
-São **22 testes** de ponta a ponta. Eles sobem a aplicação inteira com um banco H2 em memória e verificam:
+São **28 testes** de ponta a ponta. Eles sobem a aplicação inteira com um banco H2 em memória e verificam:
 
 - ✅ se as páginas públicas abrem e se as restritas redirecionam para o login;
 - ✅ a criação de conta e o login, e que a senha fica salva com BCrypt;
@@ -231,6 +235,8 @@ São **22 testes** de ponta a ponta. Eles sobem a aplicação inteira com um ban
 - ✅ a matrícula e a remoção de alunos na turma, e a recusa quando a turma está cheia;
 - ✅ que a capacidade não fica menor que o número de alunos matriculados;
 - ✅ o cadastro, a edição (sem trocar a senha) e a exclusão de professor, a recusa de CPF repetido e a recusa de excluir professor com turmas;
+- ✅ o agendamento de aulas com os dados da turma, a confirmação, o cancelamento, a edição e a exclusão;
+- ✅ a recusa de aula no passado, de término antes do início e de duas aulas na mesma quadra e horário;
 - ✅ as respostas da API e do Swagger, e a página 404.
 
 ---
@@ -266,7 +272,7 @@ projeto-ftv/
 
 - [x] Telas de turmas, com matrícula de alunos
 - [x] Telas de professores
-- [ ] Tela para criar e editar agendamentos (hoje a criação é só pela API)
+- [x] Telas de agendamentos (agendar, confirmar, cancelar)
 - [ ] Login com Spring Security completo, com perfis (aluno, professor e administrador)
 - [ ] Migrations do banco com Flyway
 - [ ] Testes unitários dos services com Mockito
