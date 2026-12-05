@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${turma.id == null} ? 'Nova turma' : 'Editar turma')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-5" style="max-width: 720px;">
+    <h1 class="h3 mb-4" th:text="${turma.id == null} ? 'Nova turma' : 'Editar turma'">Nova turma</h1>
+    <div th:replace="~{layout :: alertas}"></div>
+
+    <div th:if="${#lists.isEmpty(professores)}" class="alert alert-warning">
+        <i class="bi bi-exclamation-triangle"></i>
+        Nenhum professor cadastrado. Toda turma precisa de um professor responsável.
+    </div>
+
+    <form th:object="${turma}" method="post" novalidate class="bg-white p-4 rounded shadow-sm"
+          th:action="${turma.id == null} ? @{/turmas} : @{/turmas/atualizar/{id}(id=${turma.id})}">
+
+        <div class="mb-3">
+            <label for="nome" class="form-label">Nome da turma *</label>
+            <input type="text" th:field="*{nome}" id="nome" class="form-control" placeholder="Ex.: Iniciantes da manhã"
+                   th:classappend="${#fields.hasErrors('nome')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:errors="*{nome}"></div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="nivel" class="form-label">Nível *</label>
+                <select th:field="*{nivel}" id="nivel" class="form-select"
+                        th:classappend="${#fields.hasErrors('nivel')} ? 'is-invalid'">
+                    <option value="">Selecione...</option>
+                    <option th:each="n : ${niveis}" th:value="${n}" th:text="${n.descricao}">Iniciante</option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{nivel}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="professor" class="form-label">Professor *</label>
+                <select name="professor" id="professor" class="form-select"
+                        th:classappend="${#fields.hasErrors('professor')} ? 'is-invalid'">
+                    <option value="">Selecione...</option>
+                    <option th:each="p : ${professores}" th:value="${p.id}" th:text="${p.nomeCompleto}"
+                            th:selected="${turma.professor != null and turma.professor.id == p.id}">Professor</option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{professor}"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-5 mb-3">
+                <label for="diaSemana" class="form-label">Dia da semana *</label>
+                <select th:field="*{diaSemana}" id="diaSemana" class="form-select"
+                        th:classappend="${#fields.hasErrors('diaSemana')} ? 'is-invalid'">
+                    <option value="">Selecione...</option>
+                    <option th:each="d : ${diasSemana}" th:value="${d}" th:text="${d.descricao}">Segunda-feira</option>
+                </select>
+                <div class="invalid-feedback" th:errors="*{diaSemana}"></div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <label for="horario" class="form-label">Horário *</label>
+                <input type="time" th:field="*{horario}" id="horario" class="form-control"
+                       th:classappend="${#fields.hasErrors('horario')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{horario}"></div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <label for="capacidade" class="form-label">Vagas *</label>
+                <input type="number" min="1" th:field="*{capacidade}" id="capacidade" class="form-control"
+                       th:classappend="${#fields.hasErrors('capacidade')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{capacidade}"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-7 mb-3">
+                <label for="local" class="form-label">Local / quadra *</label>
+                <input type="text" th:field="*{local}" id="local" class="form-control" placeholder="Ex.: Quadra 1"
+                       th:classappend="${#fields.hasErrors('local')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{local}"></div>
+            </div>
+            <div class="col-md-5 mb-4">
+                <label for="status" class="form-label">Status</label>
+                <select th:field="*{status}" id="status" class="form-select">
+                    <option th:each="s : ${statusOpcoes}" th:value="${s}" th:text="${s}">ATIVA</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-ftv" th:text="${turma.id == null} ? 'Criar turma' : 'Salvar alterações'">Criar turma</button>
+            <a th:href="${turma.id == null} ? @{/turmas} : @{/turmas/{id}(id=${turma.id})}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
+</body>
+</html>

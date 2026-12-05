@@ -148,7 +148,8 @@ public class TurmaServicoImpl implements TurmaServico {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Turma> listarTodas() {
-        return List.of();
+        return turmaRepository.findAll();
     }
 }

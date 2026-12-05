@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white" alt="MySQL 8">
   <img src="https://img.shields.io/badge/Thymeleaf-Bootstrap%205-7952B3?logo=bootstrap&logoColor=white" alt="Thymeleaf + Bootstrap 5">
   <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
-  <img src="https://img.shields.io/badge/testes-10%20passando-brightgreen" alt="Testes">
+  <img src="https://img.shields.io/badge/testes-16%20passando-brightgreen" alt="Testes">
 </p>
 
 <p align="center">
@@ -60,6 +60,7 @@ Além de resolver um problema real, o projeto é o meu laboratório de **back-en
 - 🛡️ **Páginas restritas.** Quem não está logado é redirecionado para o login.
 - 📊 **Painel** com o total de alunos, professores, turmas e agendamentos.
 - 👥 **CRUD de alunos** (cadastrar, listar, editar e excluir), com validação de CPF, email, telefone e senha.
+- 🏐 **Turmas** por nível, dia, horário e quadra: criar, editar, excluir e **matricular alunos**, com barra de vagas. O sistema não deixa matricular numa turma cheia nem reduzir as vagas para menos que o número de alunos matriculados.
 - 📅 **Lista de agendamentos** com turma, professor, quadra e status.
 - 🔌 **API REST** de turmas e agendamentos, incluindo matrícula de aluno em turma.
 - 📖 **Swagger:** documentação interativa da API.
@@ -76,6 +77,10 @@ Além de resolver um problema real, o projeto é o meu laboratório de **back-en
 | Alunos | Cadastro de aluno |
 |---|---|
 | ![Lista de alunos](docs/screenshots/alunos.png) | ![Formulário de cadastro de aluno](docs/screenshots/cadastro-aluno.png) |
+
+| Turmas | Turma: vagas e alunos matriculados |
+|---|---|
+| ![Lista de turmas](docs/screenshots/turmas.png) | ![Detalhe da turma com matrícula de alunos](docs/screenshots/turma-detalhe.png) |
 
 | Agendamentos | API (Swagger) |
 |---|---|
@@ -176,6 +181,7 @@ O sistema **não vem com usuário pronto**: o primeiro passo é criar a sua cont
 | Login | http://localhost:8080/auth/login | Não |
 | Painel | http://localhost:8080/home | Sim |
 | Alunos | http://localhost:8080/alunos | Sim |
+| Turmas | http://localhost:8080/turmas | Sim |
 | Agendamentos | http://localhost:8080/agendamentos | Sim |
 | Meu perfil | http://localhost:8080/auth/perfil | Sim |
 | Swagger (API) | http://localhost:8080/swagger-ui.html | Não |
@@ -208,13 +214,16 @@ A documentação completa e interativa fica em **http://localhost:8080/swagger-u
 ./mvnw test
 ```
 
-São **10 testes** de ponta a ponta. Eles sobem a aplicação inteira com um banco H2 em memória e verificam:
+São **16 testes** de ponta a ponta. Eles sobem a aplicação inteira com um banco H2 em memória e verificam:
 
 - ✅ se as páginas públicas abrem e se as restritas redirecionam para o login;
 - ✅ a criação de conta e o login, e que a senha fica salva com BCrypt;
 - ✅ a mensagem de erro para senha errada e para senhas que não conferem;
 - ✅ o cadastro, a edição (sem trocar a senha) e a exclusão de aluno;
 - ✅ a validação do formulário de aluno (CPF, email e senha inválidos);
+- ✅ a criação, a edição e a exclusão de turmas, e a validação do formulário;
+- ✅ a matrícula e a remoção de alunos na turma, e a recusa quando a turma está cheia;
+- ✅ que a capacidade não fica menor que o número de alunos matriculados;
 - ✅ as respostas da API e do Swagger, e a página 404.
 
 ---
@@ -248,7 +257,8 @@ projeto-ftv/
 
 ## 🗺️ Próximos passos
 
-- [ ] Telas para cadastrar professores, turmas e agendamentos (hoje só pela API)
+- [x] Telas de turmas, com matrícula de alunos
+- [ ] Telas de professores e agendamentos (hoje professores só existem no banco, e agendamentos só pela API)
 - [ ] Login com Spring Security completo, com perfis (aluno, professor e administrador)
 - [ ] Migrations do banco com Flyway
 - [ ] Testes unitários dos services com Mockito

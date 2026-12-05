@@ -55,3 +55,28 @@ body {
     background-color: var(--ftv-azul);
     color: var(--ftv-areia);
 }
+
+/* ===== Turmas ===== */
+.bg-ftv-laranja {
+    background-color: var(--ftv-laranja);
+}
+
+.nivel-iniciante {
+    background-color: #2a9d8f;
+    color: #fff;
+}
+
+.nivel-intermediario {
+    background-color: #e9c46a;
+    color: #3d2c00;
+}
+
+.nivel-avancado {
+    background-color: #e76f51;
+    color: #fff;
+}
+
+.card-turma {
+    border: none;
+    border-top: 4px solid var(--ftv-azul);
+}

@@ -46,9 +46,19 @@ public class Turma {
      * Enum de Níveis
      */
     public enum Nivel {
-        INICIANTE,
-        INTERMEDIARIO,
-        AVANCADO
+        INICIANTE("Iniciante"),
+        INTERMEDIARIO("Intermediário"),
+        AVANCADO("Avançado");
+
+        private final String descricao;
+
+        Nivel(String descricao) {
+            this.descricao = descricao;
+        }
+
+        public String getDescricao() {
+            return descricao;
+        }
     }
 
     @Column(name = "horario", nullable = false, length = 10)
@@ -67,13 +77,23 @@ public class Turma {
      * Enum de Dias da Semana
      */
     public enum DiaSemana {
-        SEGUNDA,
-        TERCA,
-        QUARTA,
-        QUINTA,
-        SEXTA,
-        SABADO,
-        DOMINGO
+        SEGUNDA("Segunda-feira"),
+        TERCA("Terça-feira"),
+        QUARTA("Quarta-feira"),
+        QUINTA("Quinta-feira"),
+        SEXTA("Sexta-feira"),
+        SABADO("Sábado"),
+        DOMINGO("Domingo");
+
+        private final String descricao;
+
+        DiaSemana(String descricao) {
+            this.descricao = descricao;
+        }
+
+        public String getDescricao() {
+            return descricao;
+        }
     }
 
     @Column(name = "capacidade", nullable = false)

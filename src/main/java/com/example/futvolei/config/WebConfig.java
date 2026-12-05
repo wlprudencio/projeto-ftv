@@ -17,6 +17,6 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         // Páginas que exigem login
         registry.addInterceptor(loginInterceptor)
-                .addPathPatterns("/home", "/alunos/**", "/agendamentos/**", "/auth/perfil");
+                .addPathPatterns("/home", "/alunos/**", "/turmas/**", "/agendamentos/**", "/auth/perfil");
     }
 }
