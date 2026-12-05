@@ -1,11 +1,12 @@
-# Estágio 1: Build do projeto usando Java 21 e Maven
-FROM maven:3.9.6-eclipse-temurin-21 AS build
+# Estágio 1: build do projeto com Java 21 e Maven
+FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /app
 COPY pom.xml .
+RUN mvn -q dependency:go-offline
 COPY src ./src
-RUN mvn clean package -DskipTests
+RUN mvn -q clean package -DskipTests
 
-# Estágio 2: Execução com a imagem leve do Java 21
+# Estágio 2: execução com a imagem leve do Java 21
 FROM eclipse-temurin:21-jre-alpine
 WORKDIR /app
 COPY --from=build /app/target/*.jar app.jar

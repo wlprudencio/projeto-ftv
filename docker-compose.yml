@@ -1,5 +1,7 @@
 # Sobe o MySQL e a aplicação juntos:  docker compose up --build
 # Aplicação: http://localhost:8080   ·   MySQL exposto na porta 3307 da máquina
+name: futvolei
+
 services:
   mysql:
     image: mysql:8.0

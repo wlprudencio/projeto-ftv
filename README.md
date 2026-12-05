@@ -100,7 +100,12 @@ Além de resolver um problema real, o projeto é o meu laboratório de **back-en
 
 ## 🚀 Como rodar
 
-> Todos os comandos são executados **dentro da pasta [`futvolei/`](futvolei)**.
+Primeiro, clone o repositório:
+
+```bash
+git clone https://github.com/wlprudencio/projeto-ftv.git
+cd projeto-ftv
+```
 
 ### Opção 1: Docker (recomendado)
 
@@ -217,10 +222,11 @@ São **10 testes** de ponta a ponta. Eles sobem a aplicação inteira com um ban
 ## 📁 Estrutura do projeto
 
 ```
-futvolei/
+projeto-ftv/
 ├── Dockerfile
 ├── docker-compose.yml
 ├── pom.xml
+├── docs/screenshots/          # Prints usados neste README
 └── src/
     ├── main/
     │   ├── java/com/example/futvolei/
@@ -248,7 +254,7 @@ futvolei/
 - [ ] Testes unitários dos services com Mockito
 - [ ] Pipeline de CI no GitHub Actions rodando os testes a cada push
 - [ ] Deploy em nuvem
-- [ ] Front-end em React (pasta `front-ftv`)
+- [ ] Front-end em React consumindo a API
 
 ---
 
