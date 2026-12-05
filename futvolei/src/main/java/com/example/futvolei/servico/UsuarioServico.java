@@ -26,6 +26,4 @@ public interface UsuarioServico {
     Usuario atualizar(Long id, Usuario usuario);
 
     void deletar(Long id);
-
-    void registrar(@Valid UsuarioDto usuarioDto);
 }

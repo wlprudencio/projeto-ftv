@@ -16,8 +16,7 @@ import java.util.List;
 @RequestMapping("/api/turmas")
 public class TurmaController {
 
-    private static Class<TurmaController> java;
-    private static final Logger logger = LoggerFactory.getLogger(TurmaController.java);
+    private static final Logger logger = LoggerFactory.getLogger(TurmaController.class);
 
     @Autowired
     private TurmaServico turmaServico;

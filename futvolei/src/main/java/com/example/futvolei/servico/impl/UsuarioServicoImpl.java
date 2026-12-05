@@ -75,8 +75,9 @@ public class UsuarioServicoImpl implements UsuarioServico {
             throw new IllegalArgumentException("Email e senha são obrigatórios");
         }
 
+        // Mesma mensagem para usuário inexistente e senha errada: não revela quais emails existem
         Usuario usuario = usuarioRepository.findByEmail(email)
-                .orElseThrow(() -> new EntityNotFoundException("Usuário não encontrado"));
+                .orElseThrow(() -> new IllegalArgumentException("Credenciais inválidas"));
 
         if (!passwordEncoder.matches(senha, usuario.getSenha())) {
             throw new IllegalArgumentException("Credenciais inválidas");
@@ -135,8 +136,4 @@ public class UsuarioServicoImpl implements UsuarioServico {
         usuarioRepository.deleteById(id);
     }
 
-    @Override
-    public void registrar(UsuarioDto usuarioDto) {
-
-    }
 }

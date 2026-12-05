@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Sobre')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-5" style="max-width: 760px;">
+    <h1 class="h3 mb-3">Sobre o projeto</h1>
+    <p>O <strong>CT Futvôlei</strong> é um sistema de gestão para um centro de treinamento de futvôlei:
+        cadastro de alunos, professores e turmas, e agendamento de aulas por nível.</p>
+    <h2 class="h5 mt-4">Tecnologias</h2>
+    <ul>
+        <li>Java 21 e Spring Boot 3 (Web, Data JPA, Validation, Security)</li>
+        <li>Thymeleaf e Bootstrap 5 nas páginas</li>
+        <li>MySQL 8 (ou H2 em memória no perfil de desenvolvimento)</li>
+        <li>API REST documentada com SpringDoc OpenAPI (Swagger)</li>
+        <li>Docker e Docker Compose</li>
+    </ul>
+</main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
+</body>
+</html>

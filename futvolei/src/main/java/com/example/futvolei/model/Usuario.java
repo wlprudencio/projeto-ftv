@@ -1,5 +1,6 @@
 package com.example.futvolei.model;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -15,7 +16,7 @@ import java.time.LocalDateTime;
 @Builder
 @Entity
 @Table(name = "usuarios", indexes = {
-        @Index(name = "idx_email", columnList = "email", unique = true)
+        @Index(name = "idx_usuario_email", columnList = "email", unique = true)
 })
 public class Usuario {
 
@@ -29,6 +30,7 @@ public class Usuario {
     @Email(message = "Email deve ser válido")
     private String email;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ToString.Exclude  // ✅ Não mostra senha em logs
     @Column(name = "senha", nullable = false, length = 100)
     @NotBlank(message = "Senha é obrigatória")

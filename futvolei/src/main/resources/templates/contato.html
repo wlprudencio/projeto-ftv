@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Contato')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-5" style="max-width: 760px;">
+    <h1 class="h3 mb-3">Contato</h1>
+    <p>Quer conhecer o CT ou marcar uma aula experimental? Fale com a gente:</p>
+    <ul class="list-unstyled">
+        <li class="mb-2"><i class="bi bi-envelope me-2"></i> contato@ctfutvolei.exemplo</li>
+        <li class="mb-2"><i class="bi bi-whatsapp me-2"></i> (00) 00000-0000</li>
+        <li class="mb-2"><i class="bi bi-geo-alt me-2"></i> Quadra de areia · Endereço do CT</li>
+    </ul>
+    <p class="text-muted small">Dados de exemplo: troque pelos contatos reais.</p>
+</main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
+</body>
+</html>

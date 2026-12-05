@@ -1,40 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agendamentos</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <link rel="stylesheet" th:href="@{/css/styles.css}">
-</head>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Alunos')}"></head>
 <body>
-<div class="container mt-5">
-    <h1 class="text-center">Agendamentos de Aulas</h1>
-    <form id="/agendamento">
-        <div class="form-group">
-            <label for="nivel">Selecione Aula</label>
-            <select class="form-control" id="nivel" name="nivel">
-                <option value="Iniciante">Iniciante</option>
-                <option value="Intermediário">Intermediário</option>
-                <option value="Avançado">Avançado</option>
-            </select>
-        </div>
-        <div class="form-group">
-            <label for="data">Data</label>
-            <input type="date" class="form-control" id="data" required>
-        </div>
-        <div class="form-group">
-            <label for="hora">Hora</label>
-            <input type="time" class="form-control" id="hora" required>
-        </div>
-        <button type="submit" class="btn btn-primary">Salvar</button>
-        <button type="submit" class="btn btn-primary">Proximo</button>
-    </form>
-</div>
+<nav th:replace="~{layout :: navbar}"></nav>
 
-<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
-<script th:src="@{/js/scripts.js}"></script>
+<main class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Alunos</h1>
+        <a th:href="@{/alunos/cadastro}" class="btn btn-ftv"><i class="bi bi-person-plus"></i> Novo aluno</a>
+    </div>
+    <div th:replace="~{layout :: alertas}"></div>
+
+    <div th:if="${#lists.isEmpty(alunos)}" class="text-center text-muted py-5 bg-white rounded shadow-sm">
+        <i class="bi bi-people fs-1"></i>
+        <p class="mt-2 mb-0">Nenhum aluno cadastrado ainda.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(alunos)}" class="table-responsive bg-white rounded shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th>Nome</th>
+                <th>CPF</th>
+                <th>Email</th>
+                <th>Telefone</th>
+                <th>Status</th>
+                <th class="text-end">Ações</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="aluno : ${alunos}">
+                <td th:text="${aluno.nomeCompleto}">Nome</td>
+                <td th:text="${aluno.cpf}">CPF</td>
+                <td th:text="${aluno.email}">Email</td>
+                <td th:text="${aluno.telefone} ?: '-'">-</td>
+                <td><span class="badge" th:classappend="${aluno.status == 'ATIVO'} ? 'text-bg-success' : 'text-bg-secondary'" th:text="${aluno.status}">ATIVO</span></td>
+                <td class="text-end text-nowrap">
+                    <a th:href="@{/alunos/editar/{id}(id=${aluno.id})}" class="btn btn-sm btn-outline-primary" title="Editar"><i class="bi bi-pencil"></i></a>
+                    <form th:action="@{/alunos/deletar/{id}(id=${aluno.id})}" method="post" class="d-inline"
+                          onsubmit="return confirm('Excluir este aluno?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Excluir"><i class="bi bi-trash"></i></button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
 </body>
 </html>

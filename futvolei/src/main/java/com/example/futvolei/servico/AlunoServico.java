@@ -1,7 +1,6 @@
 package com.example.futvolei.servico;
 
 import com.example.futvolei.model.Aluno;
-import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -20,14 +19,4 @@ public interface AlunoServico {
         boolean cpfJaExiste(String cpf);
 
         boolean emailJaExiste(String email);
-
-        Object listarAluno();
-
-        Aluno obterAlunoPorId(Long id);
-
-        void atualizarAluno(Long id, @Valid Aluno aluno);
-
-        void eliminarAluno(Long id);
-
-        void guardarAluno(@Valid Aluno aluno);
 }

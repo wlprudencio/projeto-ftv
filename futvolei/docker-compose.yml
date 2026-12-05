@@ -1,0 +1,36 @@
+# Sobe o MySQL e a aplicação juntos:  docker compose up --build
+# Aplicação: http://localhost:8080   ·   MySQL exposto na porta 3307 da máquina
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: futvolei-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: futvolei
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: .
+    container_name: futvolei-app
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: futvolei
+      DB_USER: root
+      DB_PASSWORD: root
+    ports:
+      - "8080:8080"
+
+volumes:
+  mysql-data:

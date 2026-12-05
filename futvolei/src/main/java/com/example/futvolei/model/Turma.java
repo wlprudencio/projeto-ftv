@@ -1,5 +1,6 @@
 package com.example.futvolei.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -121,6 +122,8 @@ public class Turma {
     )
     @Builder.Default
     @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @JsonIgnore
     private Set<Aluno> alunos = new HashSet<>();
 
     /**
@@ -129,6 +132,8 @@ public class Turma {
     @OneToMany(mappedBy = "turma", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @JsonIgnore
     private Set<Agendamento> agendamentos = new HashSet<>();
 
     /**

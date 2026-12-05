@@ -73,6 +73,13 @@
             <scope>runtime</scope>
         </dependency>
 
+        <!-- H2 em memória: perfil "dev" e testes (roda sem instalar MySQL) -->
+        <dependency>
+            <groupId>com.h2database</groupId>
+            <artifactId>h2</artifactId>
+            <scope>runtime</scope>
+        </dependency>
+
         <!-- ============ UTILIDADES ============ -->
 
         <!-- Lombok (Reduz boilerplate) -->
@@ -101,7 +108,7 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>2.0.4</version>
+            <version>2.6.0</version>
         </dependency>
 
         <!-- ============ DESENVOLVIMENTO ============ -->

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Erro')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<!-- Página usada pelo Spring Boot para qualquer erro (404, 500...) -->
+<main class="container my-5 text-center">
+    <h1 class="display-3 fw-bold text-secondary" th:text="${status}">404</h1>
+    <p class="lead" th:text="${status == 404} ? 'Página não encontrada.' : 'Algo deu errado. Tente novamente.'">Página não encontrada.</p>
+    <a th:href="@{/}" class="btn btn-ftv">Voltar ao início</a>
+</main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
+</body>
+</html>

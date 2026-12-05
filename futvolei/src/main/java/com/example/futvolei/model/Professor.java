@@ -1,5 +1,7 @@
 package com.example.futvolei.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
@@ -47,6 +49,7 @@ public class Professor {
         /**
          * ✅ CORRIGIDO: Senha agora é String, não Long
          */
+        @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
         @ToString.Exclude  // ✅ Não mostra senha em logs
         @Column(name = "senha", nullable = false, length = 100)
         @NotBlank(message = "Senha é obrigatória")
@@ -101,6 +104,8 @@ public class Professor {
         @OneToMany(mappedBy = "professor", cascade = CascadeType.ALL, orphanRemoval = true)
         @Builder.Default
         @ToString.Exclude
+        @EqualsAndHashCode.Exclude
+        @JsonIgnore
         private Set<Turma> turmas = new HashSet<>();
 
         /**
@@ -109,5 +114,7 @@ public class Professor {
         @OneToMany(mappedBy = "professor", cascade = CascadeType.ALL, orphanRemoval = true)
         @Builder.Default
         @ToString.Exclude
+        @EqualsAndHashCode.Exclude
+        @JsonIgnore
         private Set<Agendamento> agendamentos = new HashSet<>();
 }

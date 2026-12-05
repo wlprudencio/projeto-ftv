@@ -1,74 +1,69 @@
 package com.example.futvolei.controller;
 
-import com.example.futvolei.model.Usuario;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import com.example.futvolei.config.LoginInterceptor;
+import com.example.futvolei.repository.AgendamentoRepository;
+import com.example.futvolei.repository.AlunoRepository;
+import com.example.futvolei.repository.ProfessorRepository;
+import com.example.futvolei.repository.TurmaRepository;
+import jakarta.servlet.http.HttpSession;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
-import jakarta.servlet.http.HttpSession;
-
 @Controller
 public class HomeController {
 
-    private static final Logger logger = LoggerFactory.getLogger(HomeController.class);
+    private final AlunoRepository alunoRepository;
+    private final ProfessorRepository professorRepository;
+    private final TurmaRepository turmaRepository;
+    private final AgendamentoRepository agendamentoRepository;
+
+    public HomeController(AlunoRepository alunoRepository, ProfessorRepository professorRepository,
+                          TurmaRepository turmaRepository, AgendamentoRepository agendamentoRepository) {
+        this.alunoRepository = alunoRepository;
+        this.professorRepository = professorRepository;
+        this.turmaRepository = turmaRepository;
+        this.agendamentoRepository = agendamentoRepository;
+    }
 
     /**
-     * Página inicial (home)
+     * Página inicial pública
      */
     @GetMapping("/")
     public String index(HttpSession session, Model model) {
-        Usuario usuario = (Usuario) session.getAttribute("usuarioLogado");
-        if (usuario != null) {
-            model.addAttribute("usuario", usuario);
-        }
-        return "index";  //  Sem a barra inicial
+        model.addAttribute("usuario", session.getAttribute(LoginInterceptor.USUARIO_LOGADO));
+        return "index";
     }
 
     /**
-     * Página home (dashboard)
+     * Painel do usuário logado (protegido pelo LoginInterceptor)
      */
     @GetMapping("/home")
     public String home(HttpSession session, Model model) {
-        try {
-            Usuario usuario = (Usuario) session.getAttribute("usuarioLogado");
-
-            if (usuario == null) {
-                logger.warn("Tentativa de acesso a /home sem autenticação");
-                return "redirect:/auth/login";  //  Redireciona se não autenticado
-            }
-
-            model.addAttribute("usuario", usuario);
-            logger.info("Usuário {} acessou home", usuario.getEmail());
-            return "home";  // Sem a barra inicial
-        } catch (Exception e) {
-            logger.error("Erro ao carregar página home", e);
-            return "redirect:/auth/login";
-        }
+        model.addAttribute("usuario", session.getAttribute(LoginInterceptor.USUARIO_LOGADO));
+        model.addAttribute("totalAlunos", alunoRepository.count());
+        model.addAttribute("totalProfessores", professorRepository.count());
+        model.addAttribute("totalTurmas", turmaRepository.count());
+        model.addAttribute("totalAgendamentos", agendamentoRepository.count());
+        return "home";
     }
 
     /**
-     * Página de sobre
+     * Lista de agendamentos (protegida pelo LoginInterceptor)
      */
-    @GetMapping("/sobre")  //  Novo
+    @GetMapping("/agendamentos")
+    public String agendamentos(Model model) {
+        model.addAttribute("agendamentos", agendamentoRepository.findAll());
+        return "agendamentos";
+    }
+
+    @GetMapping("/sobre")
     public String sobre() {
         return "sobre";
     }
 
-    /**
-     * Página de contato
-     */
-    @GetMapping("/contato")  //  Novo
+    @GetMapping("/contato")
     public String contato() {
         return "contato";
-    }
-
-    /**
-     * Página de erro 404
-     */
-    @GetMapping("/erro")  // Novo
-    public String erro() {
-        return "erro";
     }
 }

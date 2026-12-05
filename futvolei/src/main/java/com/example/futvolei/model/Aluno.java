@@ -1,5 +1,7 @@
 package com.example.futvolei.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import lombok.*;
@@ -16,8 +18,8 @@ import java.util.Set;
 @Builder
 @Entity
 @Table(name = "alunos", indexes = {
-        @Index(name = "idx_cpf", columnList = "cpf", unique = true),
-        @Index(name = "idx_email", columnList = "email", unique = true)
+        @Index(name = "idx_aluno_cpf", columnList = "cpf", unique = true),
+        @Index(name = "idx_aluno_email", columnList = "email", unique = true)
 })
 public class Aluno {
 
@@ -41,6 +43,7 @@ public class Aluno {
     @Email(message = "Email deve ser válido")
     private String email;
 
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     @ToString.Exclude  // ✅ Não mostra senha em logs
     @Column(name = "senha", nullable = false, length = 100)
     @NotBlank(message = "Senha é obrigatória")
@@ -78,6 +81,8 @@ public class Aluno {
     @ManyToMany(mappedBy = "alunos", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
     @Builder.Default
     @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @JsonIgnore
     private Set<Turma> turmas = new HashSet<>();
 
     /**
@@ -86,9 +91,7 @@ public class Aluno {
     @OneToMany(mappedBy = "aluno", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @JsonIgnore
     private Set<Agendamento> agendamentos = new HashSet<>();
-
-    public void setIdAluno(Long id) {
-
-    }
 }

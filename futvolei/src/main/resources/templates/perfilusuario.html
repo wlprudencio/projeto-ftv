@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Meu perfil')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-5">
+    <div class="card auth-card shadow-sm mx-auto">
+        <div class="card-body p-4">
+            <h1 class="h4 mb-4"><i class="bi bi-person-circle"></i> Meu perfil</h1>
+            <dl class="row mb-0">
+                <dt class="col-5">Email</dt>
+                <dd class="col-7" th:text="${usuario.email}">email</dd>
+                <dt class="col-5">Perfil</dt>
+                <dd class="col-7" th:text="${usuario.role}">USER</dd>
+                <dt class="col-5">Status</dt>
+                <dd class="col-7" th:text="${usuario.status}">ATIVO</dd>
+                <dt class="col-5">Conta criada em</dt>
+                <dd class="col-7" th:text="${usuario.dataCriacao != null} ? ${#temporals.format(usuario.dataCriacao, 'dd/MM/yyyy HH:mm')} : '-'">-</dd>
+            </dl>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
+</body>
+</html>

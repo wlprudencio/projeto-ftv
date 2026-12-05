@@ -112,29 +112,4 @@ public class AlunoServicoImpl implements AlunoServico {
         }
         return alunoRepository.existsByEmail(email);
     }
-
-    @Override
-    public Object listarAluno() {
-        return null;
-    }
-
-    @Override
-    public Aluno obterAlunoPorId(Long id) {
-        return null;
-    }
-
-    @Override
-    public void atualizarAluno(Long id, Aluno aluno) {
-
-    }
-
-    @Override
-    public void eliminarAluno(Long id) {
-
-    }
-
-    @Override
-    public void guardarAluno(Aluno aluno) {
-
-    }
 }
