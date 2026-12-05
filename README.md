@@ -32,6 +32,7 @@
 - [Testes](#-testes)
 - [Estrutura do projeto](#-estrutura-do-projeto)
 - [Próximos passos](#-próximos-passos)
+- 🧭 [Guia completo: rodar, usar e entender o código](docs/GUIA.md)
 
 ---
 
@@ -109,6 +110,8 @@ Além de resolver um problema real, o projeto é o meu laboratório de **back-en
 | Testes | JUnit 5 + MockMvc + AssertJ |
 | Infraestrutura | Docker + Docker Compose |
 | Build | Maven (com Maven Wrapper) |
+
+> 📘 Novo no projeto? O [guia](docs/GUIA.md) explica como rodar, a ordem de uso, a arquitetura e onde fica cada regra de negócio.
 
 ---
 
