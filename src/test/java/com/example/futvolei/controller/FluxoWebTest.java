@@ -143,9 +143,17 @@ class FluxoWebTest {
     }
 
     @Test
-    void apiETurmasESwaggerRespondem() throws Exception {
-        mvc.perform(get("/api/turmas")).andExpect(status().isOk());
-        mvc.perform(get("/api/agendamentos")).andExpect(status().isOk());
+    void apiExigeLoginESwaggerResponde() throws Exception {
+        // Sem login a API responde 401 com mensagem em JSON (não redireciona para a tela de login)
+        mvc.perform(get("/api/turmas"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.erro").value("Faça login para usar a API"));
+
+        MockHttpSession session = sessaoLogada();
+        mvc.perform(get("/api/turmas").session(session)).andExpect(status().isOk());
+        mvc.perform(get("/api/agendamentos").session(session)).andExpect(status().isOk());
+
+        // A documentação continua aberta
         mvc.perform(get("/v3/api-docs")).andExpect(status().isOk());
     }
 

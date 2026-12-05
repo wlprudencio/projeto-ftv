@@ -8,9 +8,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Repository para Agendamentos
@@ -155,41 +153,4 @@ public interface AgendamentoRepository extends JpaRepository<Agendamento, Long> 
      */
     @Query("SELECT COUNT(a) FROM Agendamento a WHERE a.data = :data")
     long countAgendamentosPorData(@Param("data") LocalDate data);
-
-    /**
-     * Query customizada: Busca agendamentos lotados
-     * (número de confirmados >= capacidade)
-     *
-     * @return Lista de agendamentos lotados
-     */
-    @Query("SELECT a FROM Agendamento a WHERE (SELECT COUNT(c) FROM Agendamento c WHERE c.id = a.id AND c.status = 'CONFIRMADO') >= a.capacidade")
-    @Transactional(readOnly = true)
-    List<Agendamento> buscarAgendamentosLotados();
-
-    /**
-     * Query customizada: Busca agendamentos próximos (próximos 7 dias)
-     *
-     * @return Lista de agendamentos dos próximos 7 dias
-     */
-    @Query(value = "SELECT * FROM agendamento a " +
-            "WHERE a.data BETWEEN CURRENT_DATE() AND DATE_ADD(CURRENT_DATE(), " +
-            "INTERVAL 7 DAY) " +
-            "ORDER BY a.data ASC, a.hora ASC",
-            nativeQuery = true)
-    @Transactional(readOnly = true)
-    List<Agendamento> buscarAgendamentosProximos7Dias();
-    /**
-     * Query customizada: Agendamentos com conflito de horário
-     * Busca agendamentos na mesma turma, data e hora
-     *
-     * @param turmaId ID da turma
-     * @param data Data
-     * @param hora Hora (formato String HH:mm)
-     * @return Lista de agendamentos em conflito
-     */
-    @Query("SELECT a FROM Agendamento a WHERE a.turma.id = :turmaId AND a.data = :data AND a.hora = :hora")
-    @Transactional(readOnly = true)
-    List<Agendamento> buscarAgendamentosEmConflito(@Param("turmaId") Long turmaId,
-                                                   @Param("data") LocalDate data,
-                                                   @Param("hora") String hora);
 }

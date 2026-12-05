@@ -1,6 +1,7 @@
 package com.example.futvolei.servico.impl;
 
 import com.example.futvolei.model.Aluno;
+import com.example.futvolei.model.Turma;
 import com.example.futvolei.repository.AlunoRepository;
 import com.example.futvolei.servico.AlunoServico;
 import jakarta.persistence.EntityNotFoundException;
@@ -8,6 +9,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -89,10 +91,15 @@ public class AlunoServicoImpl implements AlunoServico {
     @Override
     @Transactional
     public void deletar(Long id) {
-        if (!alunoRepository.existsById(id)) {
-            throw new EntityNotFoundException("Aluno não encontrado com id: " + id);
+        Aluno aluno = alunoRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("Aluno não encontrado com id: " + id));
+        // A matrícula fica na tabela da turma (turma_alunos): tira o aluno das turmas antes de excluir,
+        // senão o banco recusa a exclusão.
+        for (Turma turma : new ArrayList<>(aluno.getTurmas())) {
+            turma.getAlunos().remove(aluno);
         }
-        alunoRepository.deleteById(id);
+        aluno.getTurmas().clear();
+        alunoRepository.delete(aluno);
     }
 
     @Override

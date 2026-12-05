@@ -11,7 +11,7 @@
   <img src="https://img.shields.io/badge/MySQL-8-4479A1?logo=mysql&logoColor=white" alt="MySQL 8">
   <img src="https://img.shields.io/badge/Thymeleaf-Bootstrap%205-7952B3?logo=bootstrap&logoColor=white" alt="Thymeleaf + Bootstrap 5">
   <img src="https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white" alt="Docker Compose">
-  <img src="https://img.shields.io/badge/testes-28%20passando-brightgreen" alt="Testes">
+  <img src="https://img.shields.io/badge/testes-35%20passando-brightgreen" alt="Testes">
 </p>
 
 <p align="center">
@@ -64,7 +64,7 @@ Além de resolver um problema real, o projeto é o meu laboratório de **back-en
 - 🏐 **Turmas** por nível, dia, horário e quadra: criar, editar, excluir e **matricular alunos**, com barra de vagas. O sistema não deixa matricular numa turma cheia nem reduzir as vagas para menos que o número de alunos matriculados.
 - 🧑‍🏫 **CRUD de professores** com especialidade, CREF e status. Um professor que ainda é responsável por alguma turma não pode ser excluído.
 - 📅 **Agendamentos de aulas:** agendar, editar, confirmar, cancelar e excluir, com filtro de próximas aulas. Professor, nível e quadra vêm da turma se ficarem em branco. O sistema não deixa agendar no passado nem marcar duas aulas no mesmo horário na mesma quadra ou com o mesmo professor.
-- 🔌 **API REST** de turmas e agendamentos, incluindo matrícula de aluno em turma.
+- 🔌 **API REST** de turmas e agendamentos (matrícula, confirmar e cancelar aula). Exige login e devolve os erros em JSON, com o status HTTP certo e a mensagem.
 - 📖 **Swagger:** documentação interativa da API.
 - 🐳 **Docker Compose:** sobe o banco e a aplicação com um comando.
 
@@ -203,7 +203,11 @@ O sistema **não vem com usuário pronto**: o primeiro passo é criar a sua cont
 
 ## 🔌 API REST
 
-A documentação completa e interativa fica em **http://localhost:8080/swagger-ui.html**. Os principais endpoints são:
+A documentação completa e interativa fica em **http://localhost:8080/swagger-ui.html** (aberta a todos).
+
+> 🔒 **A API exige login.** Entre pelo sistema no navegador e use o Swagger na mesma janela: o cookie da sessão vai junto. Sem login, a API responde `401`.
+
+Os principais endpoints são:
 
 | Método | Endpoint | Descrição |
 |---|---|---|
@@ -214,10 +218,25 @@ A documentação completa e interativa fica em **http://localhost:8080/swagger-u
 | `POST` | `/api/turmas/{turmaId}/matricular/{alunoId}` | Matricula um aluno na turma |
 | `DELETE` | `/api/turmas/{turmaId}/remover/{alunoId}` | Remove um aluno da turma |
 | `GET` | `/api/agendamentos` | Lista os agendamentos |
-| `POST` | `/api/agendamentos` | Cria um agendamento (não aceita data no passado) |
+| `POST` | `/api/agendamentos` | Cria um agendamento (recusa data no passado e conflito de horário) |
 | `GET` | `/api/agendamentos/data/{yyyy-MM-dd}` | Agendamentos de uma data |
 | `GET` | `/api/agendamentos/nivel/{nivel}` | Agendamentos por nível (`INICIANTE`, `INTERMEDIARIO`, `AVANCADO`) |
+| `POST` | `/api/agendamentos/{id}/confirmar` | Confirma a aula |
+| `POST` | `/api/agendamentos/{id}/cancelar` | Cancela a aula (o registro continua) |
 | `DELETE` | `/api/agendamentos/{id}` | Exclui um agendamento |
+
+Quando algo dá errado, a resposta explica o motivo:
+
+```json
+{ "status": 400, "erro": "Já existe uma aula na Quadra 2 nesse dia e horário" }
+```
+
+| Status | Quando |
+|---|---|
+| `400` | dado inválido ou regra de negócio (data no passado, conflito de horário). Erros de validação trazem também `campos` |
+| `401` | sem login |
+| `404` | id que não existe |
+| `409` | ação que o estado atual não permite (turma cheia, confirmar aula cancelada) |
 
 ---
 
@@ -227,7 +246,7 @@ A documentação completa e interativa fica em **http://localhost:8080/swagger-u
 ./mvnw test
 ```
 
-São **28 testes** de ponta a ponta. Eles sobem a aplicação inteira com um banco H2 em memória e verificam:
+São **35 testes** de ponta a ponta. Eles sobem a aplicação inteira com um banco H2 em memória e verificam:
 
 - ✅ se as páginas públicas abrem e se as restritas redirecionam para o login;
 - ✅ a criação de conta e o login, e que a senha fica salva com BCrypt;
@@ -240,7 +259,9 @@ São **28 testes** de ponta a ponta. Eles sobem a aplicação inteira com um ban
 - ✅ o cadastro, a edição (sem trocar a senha) e a exclusão de professor, a recusa de CPF repetido e a recusa de excluir professor com turmas;
 - ✅ o agendamento de aulas com os dados da turma, a confirmação, o cancelamento, a edição e a exclusão;
 - ✅ a recusa de aula no passado, de término antes do início e de duas aulas na mesma quadra e horário;
-- ✅ as respostas da API e do Swagger, e a página 404.
+- ✅ a API: login obrigatório (401), erros com status e mensagem (400, 404, 409), confirmar e cancelar aula;
+- ✅ a exclusão de aluno matriculado (sai da turma antes de ser excluído);
+- ✅ o Swagger e a página 404.
 
 ---
 

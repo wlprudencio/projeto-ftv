@@ -111,13 +111,15 @@ Professor 1 ──── N Turma N ──── N Aluno        (matrícula = tab
 | Telas | `TurmaPaginaController` | página HTML | `/turmas`, `/professores`, `/agendamentos`... |
 | API REST | `TurmaController` | JSON | `/api/turmas`, `/api/agendamentos` (veja no Swagger: `/swagger-ui.html`) |
 
+Os erros da API são tratados num lugar só, o `ApiExceptionHandler`, que devolve `{ "status", "erro" }` com o status certo (400, 404, 409). Por isso os controllers da API não têm try/catch.
+
 Os dois usam **os mesmos serviços**, então as regras valem tanto pela tela quanto pela API.
 
 ### O que tem em `config/`
 
 | Classe | Função |
 |---|---|
-| `LoginInterceptor` + `WebConfig` | Bloqueiam as páginas restritas e mandam para `/auth/login` quem não entrou |
+| `LoginInterceptor` + `WebConfig` | Bloqueiam quem não entrou: páginas vão para `/auth/login`, a API (`/api/**`) responde 401 |
 | `SecurityConfig` | Fornece o `PasswordEncoder` (BCrypt). O login em si é por sessão, não pelo Spring Security |
 | `ProfessorConverter`, `TurmaConverter`, `AlunoConverter` | Transformam o id escolhido num `<select>` na entidade |
 | `FormBindingAdvice` | Faz campo de texto vazio virar `null` (assim "em branco" é tratado como "não informado") |
@@ -177,14 +179,15 @@ Se o serviço lança uma exceção, o controller a captura e mostra a mensagem e
 .\mvnw.cmd test      # Windows PowerShell
 ```
 
-São **28 testes** que sobem a aplicação inteira com H2 e simulam o navegador com **MockMvc**:
+São **35 testes** que sobem a aplicação inteira com H2 e simulam o navegador com **MockMvc**:
 
 | Arquivo | O que cobre |
 |---|---|
-| `FluxoWebTest` | criar conta, login, páginas restritas, CRUD de aluno, API, Swagger, 404 |
-| `TurmaWebTest` | CRUD de turma, matrícula, turma cheia, vagas |
+| `FluxoWebTest` | criar conta, login, páginas restritas, CRUD de aluno, API exige login, Swagger, 404 |
+| `TurmaWebTest` | CRUD de turma, matrícula, turma cheia, vagas, excluir aluno matriculado |
 | `ProfessorWebTest` | CRUD de professor, CPF repetido, senha mantida, exclusão bloqueada |
 | `AgendamentoWebTest` | agendar com dados da turma, passado, conflito de quadra, confirmar/cancelar/editar/excluir |
+| `ApiWebTest` | erros da API em JSON (400, 404, 409, campos inválidos), confirmar e cancelar pela API |
 | `FutvoleiApplicationTests` | a aplicação sobe |
 
 Cada teste segue o mesmo roteiro: **limpa o banco → cria uma sessão logada → faz o POST/GET → confere a resposta e o banco.**

@@ -1,6 +1,5 @@
 package com.example.futvolei.servico;
 
-import com.example.futvolei.model.Aluno;
 import com.example.futvolei.model.Turma;
 
 import java.util.List;

@@ -140,8 +140,8 @@ public class TurmaPaginaController {
         try {
             turmaServico.deletar(id);
             redirect.addFlashAttribute("sucesso", "Turma excluída.");
-        } catch (Exception e) {
-            redirect.addFlashAttribute("erro", "Não foi possível excluir a turma: " + e.getMessage());
+        } catch (EntityNotFoundException e) {
+            redirect.addFlashAttribute("erro", e.getMessage());
         }
         return "redirect:/turmas";
     }
