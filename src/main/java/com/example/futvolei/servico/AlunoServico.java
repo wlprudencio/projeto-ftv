@@ -6,16 +6,17 @@ import java.util.List;
 
 public interface AlunoServico {
 
-        public List<Aluno> listarAluno();
+        List<Aluno> listarAlunos();
 
-        void guardarAluno();
+        Aluno buscarPorId(Long id);
 
-        public  Aluno guardarAluno(Aluno aluno);
+        Aluno salvar(Aluno aluno);
 
-        Aluno obterAlunoPorId(Long id);
+        Aluno atualizar(Long id, Aluno aluno);
 
-        void eliminarAluno();
+        void deletar(Long id);
 
-        public void eliminarAluno(Long id);
-    }
+        boolean cpfJaExiste(String cpf);
 
+        boolean emailJaExiste(String email);
+}

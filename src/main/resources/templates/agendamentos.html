@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Agendamentos')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-5">
+    <h1 class="h3 mb-1">Agendamentos</h1>
+    <p class="text-muted">Os agendamentos são criados pela API REST (<code>POST /api/agendamentos</code>). Veja no <a th:href="@{/swagger-ui.html}">Swagger</a>.</p>
+
+    <div th:if="${#lists.isEmpty(agendamentos)}" class="text-center text-muted py-5 bg-white rounded shadow-sm">
+        <i class="bi bi-calendar-x fs-1"></i>
+        <p class="mt-2 mb-0">Nenhum agendamento cadastrado ainda.</p>
+    </div>
+
+    <div th:unless="${#lists.isEmpty(agendamentos)}" class="table-responsive bg-white rounded shadow-sm">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th>Data</th>
+                <th>Hora</th>
+                <th>Nível</th>
+                <th>Turma</th>
+                <th>Professor</th>
+                <th>Local</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="a : ${agendamentos}">
+                <td th:text="${#temporals.format(a.data, 'dd/MM/yyyy')}">01/01/2026</td>
+                <td th:text="${#temporals.format(a.hora, 'HH:mm')}">08:00</td>
+                <td th:text="${a.nivel}">INICIANTE</td>
+                <td th:text="${a.turma?.nome}">Turma</td>
+                <td th:text="${a.professor?.nomeCompleto}">Professor</td>
+                <td th:text="${a.local}">Quadra 1</td>
+                <td><span class="badge text-bg-info" th:text="${a.status}">AGENDADO</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
+</body>
+</html>

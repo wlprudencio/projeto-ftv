@@ -8,6 +8,7 @@ class FutvoleiApplicationTests {
 
 	@Test
 	void contextLoads() {
+		// Falha se algum bean não puder ser criado (ex.: PasswordEncoder ausente)
 	}
 
 }

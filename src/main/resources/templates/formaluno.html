@@ -1,49 +1,67 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-<body class="d-flex align-items-center py-4 bg-body-tertiary">
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${aluno.id == null} ? 'Novo aluno' : 'Editar aluno')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
 
-<main class="w-75 m-auto">
+<main class="container my-5" style="max-width: 720px;">
+    <h1 class="h3 mb-4" th:text="${aluno.id == null} ? 'Cadastro de aluno' : 'Editar aluno'">Cadastro de aluno</h1>
+    <div th:replace="~{layout :: alertas}"></div>
 
-    <form th:object="${aluno}" th:action="@{/alunos}" method="post" class="needs-validation">
+    <form th:object="${aluno}" method="post" novalidate class="bg-white p-4 rounded shadow-sm"
+          th:action="${aluno.id == null} ? @{/alunos} : @{/alunos/atualizar/{id}(id=${aluno.id})}">
 
-        <h2 class="h3 mb-3 fw-normal text-center w-100">CADASTRO DO ALUNO</h2>
+        <div class="mb-3">
+            <label for="nomeCompleto" class="form-label">Nome completo *</label>
+            <input type="text" th:field="*{nomeCompleto}" id="nomeCompleto" class="form-control"
+                   th:classappend="${#fields.hasErrors('nomeCompleto')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:errors="*{nomeCompleto}"></div>
+        </div>
 
-        <div class="mb-2 row">
-            <label for="nomeCompleto" class="col-2 col-form-label">Nome Completo:</label>
-            <div class="col-8">
-                <input type="text" th:field="*{nomeCompleto}" id="nomeCompleto" class="form-control" placeholder="Digite seu Nome Completo:" required>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="cpf" class="form-label">CPF * <span class="text-muted small">(só números)</span></label>
+                <input type="text" th:field="*{cpf}" id="cpf" class="form-control" maxlength="11" inputmode="numeric"
+                       th:classappend="${#fields.hasErrors('cpf')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{cpf}"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="telefone" class="form-label">Telefone <span class="text-muted small">(DDD + número)</span></label>
+                <input type="text" th:field="*{telefone}" id="telefone" class="form-control" maxlength="11" inputmode="numeric"
+                       th:classappend="${#fields.hasErrors('telefone')} ? 'is-invalid'">
+                <div class="invalid-feedback" th:errors="*{telefone}"></div>
             </div>
         </div>
 
-        <div class="mb-2 row">
-            <label for="cpf" class="col-2 col-form-label">Cpf:</label>
-            <div class="col-8">
-                <input type="text" th:field="*{cpf}" id="cpf" class="form-control" placeholder="Digite seu CPF:" required>
-            </div>
+        <div class="mb-3">
+            <label for="email" class="form-label">Email *</label>
+            <input type="email" th:field="*{email}" id="email" class="form-control"
+                   th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+            <div class="invalid-feedback" th:errors="*{email}"></div>
         </div>
 
-        <div class="mb-2 row">
-            <label for="email" class="col-2 col-form-label">Email:</label>
-            <div class="col-8">
-                <input type="text" th:field="*{email}" id="email" class="form-control" placeholder="Digite seu email:" required>
-            </div>
+        <div class="mb-3">
+            <label for="senha" class="form-label">
+                Senha <span th:if="${aluno.id == null}">*</span>
+                <span class="text-muted small" th:text="${aluno.id == null} ? '(mínimo 8 caracteres)' : '(deixe em branco para manter a atual)'"></span>
+            </label>
+            <input type="password" th:field="*{senha}" id="senha" class="form-control"
+                   th:classappend="${#fields.hasErrors('senha') and aluno.id == null} ? 'is-invalid'">
+            <div class="invalid-feedback" th:errors="*{senha}"></div>
         </div>
 
-        <div class="mb-2 row">
-            <label for="senha" class="col-2 col-form-label">Senha:</label>
-            <div class="col-8">
-                <input type="password" th:field="*{senha}" id="senha" class="form-control" placeholder="Digite sua senha:" required>
-            </div>
+        <div class="mb-4">
+            <label for="endereco" class="form-label">Endereço</label>
+            <input type="text" th:field="*{endereco}" id="endereco" class="form-control">
         </div>
 
-
-        <div class="mb-2 row">
-            <div class="col-8 offset-2">
-                <button type="submit" class="btn btn-primary">Cadastrar</button>
-            </div>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-ftv" th:text="${aluno.id == null} ? 'Cadastrar' : 'Salvar alterações'">Cadastrar</button>
+            <a th:href="@{/alunos}" class="btn btn-outline-secondary">Cancelar</a>
         </div>
-
     </form>
 </main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
 </body>
 </html>

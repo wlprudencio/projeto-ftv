@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Início')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<section class="hero text-center">
+    <div class="container">
+        <h1 class="display-4 fw-bold">CT Futvôlei</h1>
+        <p class="lead mb-4">Aulas para iniciantes, intermediários e avançados. Organize alunos, turmas e agendamentos em um só lugar.</p>
+        <a th:if="${usuario == null}" th:href="@{/auth/registro}" class="btn btn-ftv btn-lg me-2">Criar conta</a>
+        <a th:if="${usuario == null}" th:href="@{/auth/login}" class="btn btn-outline-light btn-lg">Entrar</a>
+        <a th:if="${usuario != null}" th:href="@{/home}" class="btn btn-ftv btn-lg">Ir para o painel</a>
+    </div>
+</section>
+
+<main class="container my-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <i class="bi bi-people-fill fs-1 text-primary"></i>
+            <h3 class="h5 mt-2">Cadastro de alunos</h3>
+            <p class="text-muted">Cadastre, edite e acompanhe os alunos do CT.</p>
+        </div>
+        <div class="col-md-4">
+            <i class="bi bi-calendar-check-fill fs-1 text-primary"></i>
+            <h3 class="h5 mt-2">Agendamentos</h3>
+            <p class="text-muted">Aulas por nível, data, hora e quadra.</p>
+        </div>
+        <div class="col-md-4">
+            <i class="bi bi-code-slash fs-1 text-primary"></i>
+            <h3 class="h5 mt-2">API REST documentada</h3>
+            <p class="text-muted">Turmas e agendamentos via API, com Swagger em <a th:href="@{/swagger-ui.html}">/swagger-ui.html</a>.</p>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
+</body>
+</html>

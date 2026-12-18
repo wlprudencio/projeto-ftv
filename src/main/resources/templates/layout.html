@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<!--
+  Fragmentos reutilizados por todas as páginas:
+    head(titulo) -> <head> com Bootstrap e o CSS do projeto
+    navbar       -> menu superior (muda se o usuário está logado)
+    alertas      -> mensagens de sucesso/erro
+    footer       -> rodapé + JS do Bootstrap
+-->
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${titulo} + ' | CT Futvôlei'">CT Futvôlei</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<nav th:fragment="navbar" class="navbar navbar-expand-lg navbar-dark bg-ftv shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" th:href="@{/}"><i class="bi bi-sun-fill me-1"></i> CT Futvôlei</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Abrir menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav me-auto">
+                <li class="nav-item" th:if="${session.usuarioLogado != null}"><a class="nav-link" th:href="@{/home}">Painel</a></li>
+                <li class="nav-item" th:if="${session.usuarioLogado != null}"><a class="nav-link" th:href="@{/alunos}">Alunos</a></li>
+                <li class="nav-item" th:if="${session.usuarioLogado != null}"><a class="nav-link" th:href="@{/agendamentos}">Agendamentos</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/sobre}">Sobre</a></li>
+                <li class="nav-item"><a class="nav-link" th:href="@{/contato}">Contato</a></li>
+            </ul>
+            <ul class="navbar-nav">
+                <th:block th:if="${session.usuarioLogado == null}">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/auth/login}">Entrar</a></li>
+                    <li class="nav-item"><a class="btn btn-light btn-sm ms-lg-2 mt-1" th:href="@{/auth/registro}">Criar conta</a></li>
+                </th:block>
+                <th:block th:if="${session.usuarioLogado != null}">
+                    <li class="nav-item"><a class="nav-link" th:href="@{/auth/perfil}"><i class="bi bi-person-circle"></i> <span th:text="${session.usuarioLogado.email}">usuário</span></a></li>
+                    <li class="nav-item"><a class="nav-link" th:href="@{/auth/logout}">Sair</a></li>
+                </th:block>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div th:fragment="alertas">
+    <div th:if="${sucesso}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <span th:text="${sucesso}">ok</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+    <div th:if="${erro}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <span th:text="${erro}">erro</span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+    </div>
+</div>
+
+<th:block th:fragment="footer">
+    <footer class="footer-ftv mt-auto py-3">
+        <div class="container text-center small">
+            CT Futvôlei &copy; 2026 · Um lugar de sorrisos e aprendizado
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</th:block>
+
+</body>
+</html>

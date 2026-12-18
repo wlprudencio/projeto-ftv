@@ -1,0 +1,57 @@
+:root {
+    --ftv-azul: #0b4f6c;
+    --ftv-areia: #f4e3c1;
+    --ftv-laranja: #f18f01;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    background-color: #f7f5f0;
+}
+
+.bg-ftv {
+    background-color: var(--ftv-azul);
+}
+
+.btn-ftv {
+    background-color: var(--ftv-laranja);
+    border-color: var(--ftv-laranja);
+    color: #fff;
+}
+
+.btn-ftv:hover {
+    background-color: #d17a00;
+    border-color: #d17a00;
+    color: #fff;
+}
+
+.hero {
+    background: linear-gradient(135deg, var(--ftv-azul) 0%, #1b7a9e 60%, var(--ftv-laranja) 100%);
+    color: #fff;
+    padding: 5rem 0;
+}
+
+.card-stat {
+    border: none;
+    border-left: 5px solid var(--ftv-laranja);
+}
+
+.card-stat .numero {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ftv-azul);
+}
+
+.auth-card {
+    max-width: 420px;
+}
+
+.footer-ftv {
+    background-color: var(--ftv-azul);
+    color: var(--ftv-areia);
+}
