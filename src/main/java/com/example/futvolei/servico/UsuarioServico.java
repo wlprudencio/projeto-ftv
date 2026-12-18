@@ -2,7 +2,6 @@ package com.example.futvolei.servico;
 
 import com.example.futvolei.dtos.UsuarioDto;
 import com.example.futvolei.model.Usuario;
-import jakarta.validation.Valid;
 
 import java.util.List;
 import java.util.Optional;

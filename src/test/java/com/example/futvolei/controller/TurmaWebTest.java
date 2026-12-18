@@ -108,7 +108,7 @@ class TurmaWebTest {
                 .andExpect(content().string(containsString("Marcos Professor")));
 
         // A API também passou a listar as turmas (antes devolvia sempre lista vazia)
-        mvc.perform(get("/api/turmas"))
+        mvc.perform(get("/api/turmas").session(session))
                 .andExpect(jsonPath("$[0].nome").value("Iniciantes da manhã"))
                 .andExpect(jsonPath("$[0].professor.senha").doesNotExist());
     }
@@ -178,5 +178,22 @@ class TurmaWebTest {
         mvc.perform(post("/turmas/deletar/" + id).session(session).with(csrf()))
                 .andExpect(redirectedUrl("/turmas"));
         assertThat(turmaRepository.existsById(id)).isFalse();
+    }
+
+    @Test
+    void excluiAlunoMatriculadoTirandoDaTurma() throws Exception {
+        Long turmaId = criarTurmaPeloFormulario("Turma com aluno", 4);
+        Aluno aluno = novoAluno("Beatriz Lima Rocha", "12345678901", "beatriz@ftv.com");
+        mvc.perform(post("/turmas/" + turmaId + "/matricular").session(session).with(csrf())
+                .param("alunoId", aluno.getId().toString()));
+        assertThat(matriculados(turmaId)).isEqualTo(1);
+
+        // Antes da correção o banco recusava a exclusão (a matrícula prendia o aluno)
+        mvc.perform(post("/alunos/deletar/" + aluno.getId()).session(session).with(csrf()))
+                .andExpect(redirectedUrl("/alunos"))
+                .andExpect(flash().attribute("sucesso", "Aluno excluído."));
+        assertThat(alunoRepository.existsById(aluno.getId())).isFalse();
+        assertThat(matriculados(turmaId)).isZero();
+        assertThat(turmaRepository.existsById(turmaId)).isTrue();
     }
 }

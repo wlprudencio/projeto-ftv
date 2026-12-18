@@ -94,7 +94,7 @@ public class CadastroController {
             servico.atualizar(id, aluno);
             redirect.addFlashAttribute("sucesso", "Aluno atualizado com sucesso!");
             return "redirect:/alunos";
-        } catch (Exception e) {
+        } catch (IllegalArgumentException | EntityNotFoundException e) {
             model.addAttribute("erro", e.getMessage());
             return "formaluno";
         }
@@ -108,7 +108,7 @@ public class CadastroController {
         try {
             servico.deletar(id);
             redirect.addFlashAttribute("sucesso", "Aluno excluído.");
-        } catch (Exception e) {
+        } catch (EntityNotFoundException e) {
             redirect.addFlashAttribute("erro", e.getMessage());
         }
         return "redirect:/alunos";
