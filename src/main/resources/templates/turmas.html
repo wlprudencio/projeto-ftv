@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head('Turmas')}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Turmas</h1>
+        <a th:href="@{/turmas/nova}" class="btn btn-ftv"><i class="bi bi-plus-lg"></i> Nova turma</a>
+    </div>
+    <div th:replace="~{layout :: alertas}"></div>
+
+    <div th:if="${#lists.isEmpty(turmas)}" class="text-center text-muted py-5 bg-white rounded shadow-sm">
+        <i class="bi bi-collection fs-1"></i>
+        <p class="mt-2 mb-0">Nenhuma turma cadastrada ainda.</p>
+    </div>
+
+    <div class="row g-3" th:unless="${#lists.isEmpty(turmas)}">
+        <div class="col-md-6 col-lg-4" th:each="t : ${turmas}">
+            <div class="card h-100 shadow-sm card-turma">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <span class="badge" th:classappend="'nivel-' + ${#strings.toLowerCase(t.nivel)}" th:text="${t.nivel.descricao}">Iniciante</span>
+                        <span class="badge" th:classappend="${t.status == 'ATIVA'} ? 'text-bg-success' : 'text-bg-secondary'" th:text="${t.status}">ATIVA</span>
+                    </div>
+                    <h2 class="h5 card-title mb-1" th:text="${t.nome}">Nome da turma</h2>
+                    <p class="text-muted small mb-3">
+                        <i class="bi bi-calendar-week"></i> <span th:text="${t.diaSemana.descricao}">Sábado</span>,
+                        <span th:text="${t.horario}">07:00</span>
+                        &middot; <i class="bi bi-geo-alt"></i> <span th:text="${t.local}">Quadra 1</span><br>
+                        <i class="bi bi-person-badge"></i> <span th:text="${t.professor?.nomeCompleto}">Professor</span>
+                    </p>
+
+                    <div class="mt-auto">
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Vagas</span>
+                            <span><strong th:text="${t.alunosMatriculados}">0</strong> / <span th:text="${t.capacidade}">10</span></span>
+                        </div>
+                        <div class="progress mb-3" style="height: 8px;" role="progressbar"
+                             th:attr="aria-valuenow=${t.alunosMatriculados},aria-valuemax=${t.capacidade}">
+                            <div class="progress-bar"
+                                 th:classappend="${t.alunosMatriculados >= t.capacidade} ? 'bg-danger' : 'bg-ftv-laranja'"
+                                 th:style="'width:' + ${t.alunosMatriculados * 100 / t.capacidade} + '%'"></div>
+                        </div>
+                        <a th:href="@{/turmas/{id}(id=${t.id})}" class="btn btn-sm btn-outline-primary w-100">Ver turma e alunos</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
+</body>
+</html>

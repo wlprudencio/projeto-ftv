@@ -5,12 +5,23 @@
 <nav th:replace="~{layout :: navbar}"></nav>
 
 <main class="container my-5">
-    <h1 class="h3 mb-1">Agendamentos</h1>
-    <p class="text-muted">Os agendamentos são criados pela API REST (<code>POST /api/agendamentos</code>). Veja no <a th:href="@{/swagger-ui.html}">Swagger</a>.</p>
+    <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Agendamentos</h1>
+        <div class="d-flex gap-2">
+            <div class="btn-group" role="group" aria-label="Filtro">
+                <a th:href="@{/agendamentos}" class="btn btn-sm"
+                   th:classappend="${filtro == 'proximos'} ? 'btn-secondary' : 'btn-outline-secondary'">Próximas aulas</a>
+                <a th:href="@{/agendamentos(filtro='todos')}" class="btn btn-sm"
+                   th:classappend="${filtro == 'todos'} ? 'btn-secondary' : 'btn-outline-secondary'">Todas</a>
+            </div>
+            <a th:href="@{/agendamentos/novo}" class="btn btn-ftv"><i class="bi bi-calendar-plus"></i> Agendar aula</a>
+        </div>
+    </div>
+    <div th:replace="~{layout :: alertas}"></div>
 
     <div th:if="${#lists.isEmpty(agendamentos)}" class="text-center text-muted py-5 bg-white rounded shadow-sm">
         <i class="bi bi-calendar-x fs-1"></i>
-        <p class="mt-2 mb-0">Nenhum agendamento cadastrado ainda.</p>
+        <p class="mt-2 mb-0" th:text="${filtro == 'todos'} ? 'Nenhum agendamento cadastrado ainda.' : 'Nenhuma aula marcada daqui para a frente.'">Nenhum agendamento.</p>
     </div>
 
     <div th:unless="${#lists.isEmpty(agendamentos)}" class="table-responsive bg-white rounded shadow-sm">
@@ -18,23 +29,53 @@
             <thead class="table-light">
             <tr>
                 <th>Data</th>
-                <th>Hora</th>
-                <th>Nível</th>
+                <th>Horário</th>
                 <th>Turma</th>
                 <th>Professor</th>
                 <th>Local</th>
                 <th>Status</th>
+                <th class="text-end">Ações</th>
             </tr>
             </thead>
             <tbody>
-            <tr th:each="a : ${agendamentos}">
-                <td th:text="${#temporals.format(a.data, 'dd/MM/yyyy')}">01/01/2026</td>
-                <td th:text="${#temporals.format(a.hora, 'HH:mm')}">08:00</td>
-                <td th:text="${a.nivel}">INICIANTE</td>
-                <td th:text="${a.turma?.nome}">Turma</td>
+            <tr th:each="a : ${agendamentos}" th:with="passou=${a.estaNoPassado()}"
+                th:classappend="${a.status == 'CANCELADO'} ? 'text-muted'">
+                <td class="text-nowrap">
+                    <span th:text="${#temporals.format(a.data, 'dd/MM/yyyy')}">01/01/2026</span>
+                    <span th:if="${a.data == hoje}" class="badge text-bg-warning ms-1">hoje</span>
+                </td>
+                <td class="text-nowrap">
+                    <span th:text="${#temporals.format(a.hora, 'HH:mm')}">08:00</span><span
+                        th:if="${a.horaTermino != null}" th:text="' – ' + ${#temporals.format(a.horaTermino, 'HH:mm')}"> – 09:00</span>
+                </td>
+                <td>
+                    <div th:text="${a.turma?.nome}">Turma</div>
+                    <span class="badge" th:classappend="'nivel-' + ${#strings.toLowerCase(a.nivel)}" th:text="${a.nivel.descricao}">Iniciante</span>
+                    <span th:if="${a.aluno != null}" class="small text-muted ms-1">
+                        <i class="bi bi-person"></i> <span th:text="${a.aluno.nomeCompleto}">Aluno</span>
+                    </span>
+                </td>
                 <td th:text="${a.professor?.nomeCompleto}">Professor</td>
                 <td th:text="${a.local}">Quadra 1</td>
-                <td><span class="badge text-bg-info" th:text="${a.status}">AGENDADO</span></td>
+                <td>
+                    <span class="badge" th:text="${a.status}"
+                          th:classappend="${a.status == 'CONFIRMADO'} ? 'text-bg-success' : (${a.status == 'CANCELADO'} ? 'text-bg-secondary' : (${a.status == 'CONCLUIDO'} ? 'text-bg-dark' : 'text-bg-info'))">AGENDADO</span>
+                </td>
+                <td class="text-end text-nowrap">
+                    <form th:if="${a.status == 'AGENDADO' and !passou}" th:action="@{/agendamentos/{id}/confirmar(id=${a.id})}"
+                          method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-outline-success" title="Confirmar"><i class="bi bi-check-lg"></i></button>
+                    </form>
+                    <form th:if="${a.status != 'CANCELADO' and !passou}" th:action="@{/agendamentos/{id}/cancelar(id=${a.id})}"
+                          method="post" class="d-inline" onsubmit="return confirm('Cancelar esta aula?');">
+                        <button type="submit" class="btn btn-sm btn-outline-warning" title="Cancelar aula"><i class="bi bi-x-lg"></i></button>
+                    </form>
+                    <a th:href="@{/agendamentos/editar/{id}(id=${a.id})}" class="btn btn-sm btn-outline-primary" title="Editar"><i class="bi bi-pencil"></i></a>
+                    <form th:action="@{/agendamentos/deletar/{id}(id=${a.id})}" method="post" class="d-inline"
+                          onsubmit="return confirm('Excluir este agendamento?');">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" title="Excluir"><i class="bi bi-trash"></i></button>
+                    </form>
+                </td>
             </tr>
             </tbody>
         </table>

@@ -47,16 +47,6 @@ public class HomeController {
         model.addAttribute("totalAgendamentos", agendamentoRepository.count());
         return "home";
     }
-
-    /**
-     * Lista de agendamentos (protegida pelo LoginInterceptor)
-     */
-    @GetMapping("/agendamentos")
-    public String agendamentos(Model model) {
-        model.addAttribute("agendamentos", agendamentoRepository.findAll());
-        return "agendamentos";
-    }
-
     @GetMapping("/sobre")
     public String sobre() {
         return "sobre";

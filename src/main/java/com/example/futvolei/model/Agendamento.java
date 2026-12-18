@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -43,9 +44,24 @@ public class Agendamento {
      * Enum de Níveis
      */
     public enum Nivel {
-        INICIANTE,
-        INTERMEDIARIO,
-        AVANCADO
+        INICIANTE("Iniciante"),
+        INTERMEDIARIO("Intermediário"),
+        AVANCADO("Avançado");
+
+        private final String descricao;
+
+        Nivel(String descricao) {
+            this.descricao = descricao;
+        }
+
+        public String getDescricao() {
+            return descricao;
+        }
+
+        /** Mesmo nível da turma (os dois enums têm os mesmos valores). */
+        public static Nivel daTurma(Turma.Nivel nivel) {
+            return nivel == null ? null : Nivel.valueOf(nivel.name());
+        }
     }
 
     /**
@@ -53,6 +69,7 @@ public class Agendamento {
      */
     @Column(name = "data", nullable = false)
     @NotNull(message = "Data é obrigatória")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate data;
 
     /**
@@ -60,12 +77,14 @@ public class Agendamento {
      */
     @Column(name = "hora", nullable = false)
     @NotNull(message = "Hora é obrigatória")
+    @DateTimeFormat(pattern = "HH:mm")
     private LocalTime hora;
 
     /**
      * Hora de término (opcional)
      */
     @Column(name = "hora_termino")
+    @DateTimeFormat(pattern = "HH:mm")
     private LocalTime horaTermino;
 
     /**

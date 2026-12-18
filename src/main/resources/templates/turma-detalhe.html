@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout :: head(${turma.nome})}"></head>
+<body>
+<nav th:replace="~{layout :: navbar}"></nav>
+
+<main class="container my-5">
+    <a th:href="@{/turmas}" class="text-decoration-none small"><i class="bi bi-arrow-left"></i> Todas as turmas</a>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mt-2 mb-3">
+        <div>
+            <h1 class="h3 mb-1" th:text="${turma.nome}">Nome da turma</h1>
+            <span class="badge me-1" th:classappend="'nivel-' + ${#strings.toLowerCase(turma.nivel)}" th:text="${turma.nivel.descricao}">Iniciante</span>
+            <span class="badge" th:classappend="${turma.status == 'ATIVA'} ? 'text-bg-success' : 'text-bg-secondary'" th:text="${turma.status}">ATIVA</span>
+        </div>
+        <div class="d-flex gap-2">
+            <a th:href="@{/agendamentos/novo(turmaId=${turma.id})}" class="btn btn-ftv"><i class="bi bi-calendar-plus"></i> Agendar aula</a>
+            <a th:href="@{/turmas/editar/{id}(id=${turma.id})}" class="btn btn-outline-primary"><i class="bi bi-pencil"></i> Editar</a>
+            <form th:action="@{/turmas/deletar/{id}(id=${turma.id})}" method="post"
+                  onsubmit="return confirm('Excluir esta turma? Os agendamentos dela também serão excluídos.');">
+                <button type="submit" class="btn btn-outline-danger"><i class="bi bi-trash"></i> Excluir</button>
+            </form>
+        </div>
+    </div>
+
+    <div th:replace="~{layout :: alertas}"></div>
+
+    <div class="row g-4">
+        <!-- Dados da turma -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h2 class="h6 text-muted text-uppercase mb-3">Informações</h2>
+                    <dl class="row mb-0 small">
+                        <dt class="col-5">Dia</dt>
+                        <dd class="col-7" th:text="${turma.diaSemana.descricao}">Sábado</dd>
+                        <dt class="col-5">Horário</dt>
+                        <dd class="col-7" th:text="${turma.horario}">07:00</dd>
+                        <dt class="col-5">Local</dt>
+                        <dd class="col-7" th:text="${turma.local}">Quadra 1</dd>
+                        <dt class="col-5">Professor</dt>
+                        <dd class="col-7" th:text="${turma.professor?.nomeCompleto}">Professor</dd>
+                    </dl>
+                    <hr>
+                    <div class="d-flex justify-content-between small mb-1">
+                        <span>Vagas ocupadas</span>
+                        <span><strong th:text="${turma.alunosMatriculados}">0</strong> / <span th:text="${turma.capacidade}">10</span></span>
+                    </div>
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar"
+                             th:classappend="${turma.alunosMatriculados >= turma.capacidade} ? 'bg-danger' : 'bg-ftv-laranja'"
+                             th:style="'width:' + ${turma.alunosMatriculados * 100 / turma.capacidade} + '%'"></div>
+                    </div>
+                    <p class="small mt-2 mb-0" th:if="${turma.alunosMatriculados >= turma.capacidade}">
+                        <i class="bi bi-exclamation-circle text-danger"></i> Turma cheia.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alunos -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <h2 class="h6 text-muted text-uppercase mb-3">Alunos matriculados</h2>
+
+                    <form th:if="${turma.alunosMatriculados < turma.capacidade}"
+                          th:action="@{/turmas/{id}/matricular(id=${turma.id})}" method="post" class="d-flex gap-2 mb-3">
+                        <select name="alunoId" class="form-select" aria-label="Aluno para matricular"
+                                th:disabled="${#lists.isEmpty(disponiveis)}">
+                            <option value="" th:text="${#lists.isEmpty(disponiveis)} ? 'Nenhum aluno ativo disponível' : 'Escolha um aluno...'">Escolha um aluno...</option>
+                            <option th:each="a : ${disponiveis}" th:value="${a.id}" th:text="${a.nomeCompleto}">Aluno</option>
+                        </select>
+                        <button type="submit" class="btn btn-ftv text-nowrap" th:disabled="${#lists.isEmpty(disponiveis)}">
+                            <i class="bi bi-person-plus"></i> Matricular
+                        </button>
+                    </form>
+
+                    <p th:if="${#lists.isEmpty(matriculados)}" class="text-muted mb-0">Nenhum aluno matriculado ainda.</p>
+
+                    <ul class="list-group list-group-flush" th:unless="${#lists.isEmpty(matriculados)}">
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0" th:each="a : ${matriculados}">
+                            <div>
+                                <div th:text="${a.nomeCompleto}">Aluno</div>
+                                <div class="small text-muted" th:text="${a.email}">email</div>
+                            </div>
+                            <form th:action="@{/turmas/{id}/remover/{alunoId}(id=${turma.id},alunoId=${a.id})}" method="post"
+                                  onsubmit="return confirm('Remover este aluno da turma?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger" title="Remover da turma">
+                                    <i class="bi bi-person-dash"></i>
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<th:block th:replace="~{layout :: footer}"></th:block>
+</body>
+</html>

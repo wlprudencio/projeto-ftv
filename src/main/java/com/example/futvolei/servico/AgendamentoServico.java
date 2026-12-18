@@ -15,6 +15,12 @@ public interface AgendamentoServico {
 
     Agendamento atualizar(Long id, Agendamento agendamento);
 
+    /** Marca como CONFIRMADO (não vale para agendamento cancelado). */
+    Agendamento confirmar(Long id);
+
+    /** Marca como CANCELADO (não vale para aula que já passou). */
+    Agendamento cancelar(Long id);
+
     void deletar(Long id);
 
     List<Agendamento> buscarPorData(LocalDate data);
